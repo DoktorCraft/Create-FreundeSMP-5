@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create: FreundeSMP 4 Wrapped</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;700;800&display=swap');
+
+  :root {
+    --dirt: #866043;
+    --grass: #5a8a1f;
+    --stone: #7a7a7a;
+    --creeper: #4a9a4a;
+    --gold: #FFD700;
+    --lava: #FF4500;
+    --sky: #6ab5ff;
+    --diamond: #4af7f7;
+    --nether: #8B0000;
+    /* Create-Palette */
+    --brass: #d9a441;
+    --brass-l: #f3d38a;
+    --brass-d: #7a5618;
+    --andesite: #8b8d88;
+    --andesite-d: #484a46;
+    --copper: #c8683e;
+    --copper-l: #eda27c;
+    --patina: #4fa391;
+    --wood: #8b5a2b;
+    --ink: #0d0d1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #1a1a2e;
+    color: #eee;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 50%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 70%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 90%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 30%, white 0%, transparent 100%),
+      radial-gradient(2px 2px at 20% 80%, rgba(255,215,0,0.8) 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 40%, rgba(74,247,247,0.8) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 48px;
+    background: repeating-linear-gradient(90deg, var(--grass) 0px, var(--grass) 16px, #4a7a18 16px, #4a7a18 32px);
+    border-top: 4px solid #3d6614;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 110px;
+  }
+
+  /* ========== SEITEN-TABS ========== */
+  .site-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding-top: 6px;
+  }
+  .site-tab {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #ddd;
+    text-decoration: none;
+    padding: 12px 16px;
+    background: #2a2a3e;
+    border: 4px solid var(--stone);
+    border-bottom-width: 6px;
+    transition: transform .1s, border-color .15s, color .15s;
+  }
+  .site-tab:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold); }
+  .site-tab.active {
+    color: #1a1206;
+    background: linear-gradient(180deg, var(--brass-l), var(--brass) 55%, #b5852c);
+    border-color: var(--brass-d);
+  }
+
+  /* ========== HEADER ========== */
+  .header { text-align: center; padding: 26px 10px 8px; position: relative; }
+  .cog-row { display: flex; justify-content: center; align-items: center; gap: 0; height: 70px; margin-bottom: 8px; }
+  .cog-row svg { display: block; }
+  .site-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(16px, 3.6vw, 30px);
+    color: var(--gold);
+    text-shadow: 3px 3px 0 #8B6914, 0 0 16px rgba(255,215,0,0.5);
+    letter-spacing: 2px;
+    line-height: 1.6;
+  }
+  .site-title .wr { display: block; color: #fff; text-shadow: 3px 3px 0 var(--brass-d), 0 0 18px rgba(217,164,65,.6); font-size: 1.35em; margin-top: 6px; }
+  .subtitle { font-weight: 600; font-size: clamp(12px, 1.6vw, 15px); color: var(--creeper); text-shadow: 1px 1px 0 #1a3a1a; margin-top: 8px; }
+
+  .spin { animation: spin 8s linear infinite; transform-origin: 50% 50%; }
+  .spin-rev { animation: spin 5.6s linear infinite reverse; transform-origin: 50% 50%; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ========== CREATE-CASINGS ========== */
+  .casing {
+    position: relative;
+    background: linear-gradient(180deg, #5b5d57, #464843);
+    border: 4px solid #232421;
+    box-shadow: inset 0 0 0 3px #9a9c96, inset 0 0 0 6px #3a3b37, 0 6px 0 rgba(0,0,0,.35);
+    padding: 20px;
+  }
+  .casing::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, #e6e6df 0 2px, #6b6b66 2.5px 3.5px, transparent 4px) top left / 10px 10px no-repeat,
+      radial-gradient(circle, #e6e6df 0 2px, #6b6b66 2.5px 3.5px, transparent 4px) top right / 10px 10px no-repeat,
+      radial-gradient(circle, #e6e6df 0 2px, #6b6b66 2.5px 3.5px, transparent 4px) bottom left / 10px 10px no-repeat,
+      radial-gradient(circle, #e6e6df 0 2px, #6b6b66 2.5px 3.5px, transparent 4px) bottom right / 10px 10px no-repeat;
+  }
+  .casing.brass {
+    background: linear-gradient(180deg, #6f521f, #4d3812);
+    border-color: #231906;
+    box-shadow: inset 0 0 0 3px var(--brass), inset 0 0 0 6px #3a2a0e, 0 6px 0 rgba(0,0,0,.35);
+  }
+  .casing.copper {
+    background: linear-gradient(180deg, #7a3e24, #552816);
+    border-color: #2a1208;
+    box-shadow: inset 0 0 0 3px var(--copper), inset 0 0 0 6px #3e1c0e, 0 6px 0 rgba(0,0,0,.35);
+  }
+
+  /* ========== MINECRAFT-BUTTON ========== */
+  .mc-btn {
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    background: linear-gradient(180deg, #8d8d8d, #6b6b6b);
+    border: 3px solid #000;
+    box-shadow: inset 2px 2px 0 #b5b5b5, inset -2px -3px 0 #4a4a4a;
+    padding: 12px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mc-btn:hover { background: linear-gradient(180deg, #8f9bd0, #6b78b0); color: #ffffa0; }
+  .mc-btn:active { transform: translateY(2px); }
+  .mc-btn.go { background: linear-gradient(180deg, #5aaa2a, #3d7a18); box-shadow: inset 2px 2px 0 #8fd65e, inset -2px -3px 0 #1f4a08; }
+  .mc-btn.go:hover { background: linear-gradient(180deg, #6abb38, #4a8a22); }
+  .mc-btn.brassy { background: linear-gradient(180deg, var(--brass-l), var(--brass)); color: #2a1c05; text-shadow: none; box-shadow: inset 2px 2px 0 #fff3c9, inset -2px -3px 0 #8a6420; }
+
+  /* ========== UNTER-TABS ========== */
+  .subtabs { display: flex; gap: 0; justify-content: center; margin: 22px 0 20px; }
+  .subtab {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 14px 18px;
+    background: #2b2c28;
+    color: #bbb;
+    border: 4px solid #111;
+    cursor: pointer;
+    position: relative;
+  }
+  .subtab + .subtab { border-left: none; }
+  .subtab.active { background: var(--andesite); color: #fff; text-shadow: 2px 2px 0 #333; box-shadow: inset 0 -5px 0 var(--brass); }
+  .subtab:hover:not(.active) { color: var(--gold); }
+
+  .view { display: none; }
+  .view[hidden] { display: none !important; }
+  .view.active { display: block; animation: fadeUp .35s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ========== AUSWAHL ========== */
+  .pick-title { font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--brass-l); margin-bottom: 14px; line-height: 1.7; }
+  .pick-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pick-row input {
+    flex: 1 1 220px;
+    font-family: 'VT323', monospace;
+    font-size: 26px;
+    padding: 8px 12px;
+    color: #fff;
+    background: #000;
+    border: 3px solid #a0a0a0;
+    outline: none;
+  }
+  .pick-row input:focus { border-color: #fff; }
+  .pick-err { color: #ff8a65; font-weight: 600; font-size: 14px; margin-top: 10px; min-height: 1.4em; }
+  .pick-hint { color: #bbb; font-size: 13px; margin-top: 4px; }
+
+  .player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .player-card {
+    background: #2a2a3e;
+    border: 4px solid var(--stone);
+    padding: 14px 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    color: #eee;
+    font-family: inherit;
+    transition: transform .12s, border-color .12s;
+  }
+  .player-card:hover { transform: translateY(-3px) scale(1.03); border-color: var(--brass); }
+  .player-card .nm { display: block; margin-top: 8px; font-weight: 700; font-size: 13px; word-break: break-all; }
+  .player-card .hr { display: block; color: #aaa; font-size: 12px; }
+
+  .head {
+    width: 64px; height: 64px;
+    display: inline-block;
+    image-rendering: pixelated;
+    background:
+      linear-gradient(#3b2a1a 0 25%, transparent 25%),
+      linear-gradient(90deg, transparent 18%, #fff 18% 32%, transparent 32% 68%, #fff 68% 82%, transparent 82%) 0 45% / 100% 14% no-repeat,
+      #c69a72;
+    box-shadow: 0 0 0 3px #000, 4px 4px 0 3px rgba(0,0,0,.4);
+    vertical-align: middle;
+    object-fit: cover;
+  }
+  .head.sm { width: 34px; height: 34px; box-shadow: 0 0 0 2px #000; }
+  .head.lg { width: 120px; height: 120px; }
+
+  /* ========== STATUS ========== */
+  .status { text-align: center; padding: 40px 10px; }
+  .status .msg { font-family: 'Press Start 2P', monospace; font-size: 11px; color: var(--brass-l); line-height: 1.8; margin-top: 16px; }
+  .status .small { color: #bbb; font-size: 13px; margin-top: 10px; line-height: 1.7; }
+  .status code { background: #000; padding: 2px 6px; color: var(--diamond); }
+  .demo-banner {
+    background: repeating-linear-gradient(45deg, #3e3a1a 0 14px, #2e2b12 14px 28px);
+    border: 3px dashed var(--gold);
+    color: var(--gold);
+    text-align: center;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  /* ========== LEADERBOARD ========== */
+  .lb-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .lb-total { padding: 14px 12px; text-align: center; }
+  .lb-total .v { font-family: 'VT323', monospace; font-size: 34px; color: #fff; line-height: 1; display: block; }
+  .lb-total .l { font-size: 12px; color: #d9d9d0; font-weight: 600; }
+  .lb-section-title { font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--gold); text-align: center; margin: 26px 0 14px; line-height: 1.7; }
+  .lb-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .chip {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #ddd;
+    background: #2a2a3e;
+    border: 3px solid #4a4a6a;
+    padding: 7px 11px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--brass); color: #fff; }
+  .chip.active { background: var(--brass); color: #241703; border-color: var(--brass-d); }
+
+  .podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 10px 0 18px; min-height: 260px; }
+  .pod { text-align: center; width: 31%; max-width: 170px; cursor: pointer; }
+  .pod .nm { font-weight: 800; font-size: 14px; margin: 8px 0 2px; word-break: break-all; }
+  .pod .val { font-family: 'VT323', monospace; font-size: 26px; color: var(--brass-l); line-height: 1; }
+  .pod .block {
+    margin-top: 8px;
+    display: flex; align-items: flex-start; justify-content: center;
+    font-family: 'Press Start 2P', monospace; font-size: 22px; color: #fff; text-shadow: 3px 3px 0 #000;
+    padding-top: 14px;
+    border: 4px solid #1b1405;
+    background:
+      linear-gradient(rgba(0,0,0,.18) 3px, transparent 3px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgba(0,0,0,.18) 3px, transparent 3px) 0 0 / 32px 100%,
+      linear-gradient(180deg, var(--brass-l), var(--brass) 30%, #a87a26);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.25);
+  }
+  .pod.p1 .block { height: 130px; }
+  .pod.p2 .block { height: 95px; background-color: #aaa; filter: saturate(.25) brightness(1.15); }
+  .pod.p3 .block { height: 70px; filter: hue-rotate(-18deg) saturate(1.2) brightness(.85); }
+  .pod.p1 .head { width: 84px; height: 84px; }
+  .pod .crown { font-size: 26px; display: block; height: 32px; }
+  .pod:hover .head { transform: translateY(-4px); }
+  .pod .head { transition: transform .15s; }
+
+  .lb-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .lb-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42px 38px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #23233a;
+    border: 3px solid #3a3a5a;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .lb-row:hover { border-color: var(--brass); }
+  .lb-row .bar { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, rgba(217,164,65,.22) 0 8px, rgba(217,164,65,.12) 8px 16px); z-index: 0; }
+  .lb-row > *:not(.bar) { position: relative; z-index: 1; }
+  .lb-row .rk { font-family: 'Press Start 2P', monospace; font-size: 12px; color: #aaa; }
+  .lb-row .nm { font-weight: 700; word-break: break-all; }
+  .lb-row .val { font-family: 'VT323', monospace; font-size: 24px; color: #fff; }
+
+  .hof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .hof { display: flex; gap: 12px; align-items: center; padding: 14px; cursor: pointer; }
+  .hof .ic { font-size: 28px; }
+  .hof .t { font-size: 12px; color: #e8dcc0; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .hof .n { font-weight: 800; color: #fff; word-break: break-all; }
+  .hof .v { font-family: 'VT323', monospace; font-size: 20px; color: var(--brass-l); line-height: 1; }
+
+  /* ========== STORY / WRAPPED ========== */
+  .story { position: fixed; inset: 0; z-index: 1000; display: none; background: rgba(5,5,12,.96); }
+  .story.open { display: flex; align-items: center; justify-content: center; }
+  .story-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: #111; user-select: none; -webkit-user-select: none; }
+  @media (min-width: 640px) {
+    .story-frame { width: 460px; height: min(94vh, 860px); border: 4px solid #000; box-shadow: 0 0 0 4px var(--brass-d), 0 0 50px rgba(217,164,65,.35); }
+  }
+  .story-top { position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 12px 12px 18px; background: linear-gradient(rgba(0,0,0,.55), transparent); pointer-events: none; }
+  .progress { display: flex; gap: 4px; }
+  .seg { flex: 1; height: 6px; background: rgba(255,255,255,.22); border: 1px solid rgba(0,0,0,.4); }
+  .seg.done { background: var(--brass); }
+  .seg.cur {
+    background: repeating-linear-gradient(-45deg, var(--brass-l) 0 5px, #a87a26 5px 10px);
+    background-size: 14px 14px;
+    animation: belt .5s linear infinite;
+  }
+  @keyframes belt { from { background-position: 0 0; } to { background-position: 14px 0; } }
+  .story-who { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #fff; font-weight: 700; font-size: 13px; text-shadow: 1px 1px 0 #000; }
+  .story-who .head { width: 28px; height: 28px; box-shadow: 0 0 0 2px #000; }
+  .story-btns { margin-left: auto; display: flex; gap: 6px; pointer-events: auto; }
+  .icon-btn {
+    width: 36px; height: 36px; font-size: 18px; line-height: 1; color: #fff;
+    background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.4); cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--brass); }
+  .nav-arrow {
+    position: absolute; top: 50%; z-index: 9; transform: translateY(-50%);
+    width: 44px; height: 64px; font-size: 22px; color: #fff; background: rgba(0,0,0,.35); border: none; cursor: pointer; display: none;
+  }
+  @media (min-width: 640px) and (hover: hover) { .nav-arrow { display: block; opacity: .0; transition: opacity .2s; } .story-frame:hover .nav-arrow { opacity: .8; } }
+  .nav-arrow.l { left: 0; } .nav-arrow.r { right: 0; }
+
+  .slide {
+    position: absolute; inset: 0;
+    padding: 86px 22px 30px;
+    overflow-y: auto;
+    display: flex; flex-direction: column;
+    color: #fff;
+    scrollbar-width: none;
+  }
+  .slide::-webkit-scrollbar { display: none; }
+  .slide::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      linear-gradient(rgba(0,0,0,.12) 2px, transparent 2px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(0,0,0,.12) 2px, transparent 2px) 0 0 / 48px 48px;
+  }
+  .slide-inner { position: relative; z-index: 2; margin: auto 0; width: 100%; }
+  .deco { position: absolute; z-index: 1; opacity: .22; pointer-events: none; }
+
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .55s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d, 0) * 140ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .spin, .spin-rev, .seg.cur { animation: none; }
+  }
+
+  .s-kicker { font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 1px; color: rgba(255,255,255,.75); text-transform: uppercase; margin-bottom: 12px; line-height: 1.7; }
+  .s-title { font-family: 'Press Start 2P', monospace; font-size: 17px; line-height: 1.6; text-shadow: 3px 3px 0 rgba(0,0,0,.45); margin-bottom: 16px; font-weight: normal; }
+  .s-hero { font-family: 'VT323', monospace; font-size: clamp(64px, 20vw, 96px); line-height: .9; text-shadow: 4px 4px 0 rgba(0,0,0,.4); margin: 6px 0 4px; word-break: break-all; }
+  .s-hero small { display: block; font-size: 30px; line-height: 1.1; opacity: .9; }
+  .s-sub { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.92); margin: 12px 0; }
+  .s-sub b { color: #fff; }
+  .s-rank { margin-top: 14px; background: rgba(0,0,0,.35); border-left: 5px solid var(--brass); padding: 9px 12px; font-size: 14px; }
+  .s-rank b { display: block; }
+  .s-rank span { display: block; font-size: 13px; opacity: .85; }
+  .s-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .s-info > div { background: rgba(0,0,0,.3); padding: 10px; border: 2px solid rgba(255,255,255,.12); }
+  .s-info .l { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; opacity: .75; font-weight: 700; }
+  .s-info .v { font-family: 'VT323', monospace; font-size: 24px; line-height: 1.1; }
+  .s-hint { margin-top: 26px; font-family: 'VT323', monospace; font-size: 22px; opacity: .8; animation: blink 1.4s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  .s-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .s-list li { position: relative; display: grid; grid-template-columns: 24px 28px 1fr auto; align-items: center; gap: 8px; padding: 7px 10px; background: rgba(0,0,0,.32); overflow: hidden; font-size: 14px; }
+  .s-list li i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--brass-l); opacity: .8; }
+  .li-rank { font-family: 'Press Start 2P', monospace; font-size: 10px; opacity: .7; }
+  .li-icon { font-size: 18px; text-align: center; }
+  .li-name { font-weight: 600; line-height: 1.25; word-break: break-word; }
+  .li-val { font-family: 'VT323', monospace; font-size: 22px; }
+  .modtag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0 5px; margin-left: 6px; background: rgba(85,85,255,.35); color: #c9c9ff; vertical-align: middle; }
+
+  /* Minecraft-Tooltip */
+  .mc-tooltip {
+    font-family: 'VT323', monospace;
+    background: rgba(16,0,16,.94);
+    padding: 10px 14px 12px;
+    border: 3px solid transparent;
+    border-image: linear-gradient(180deg, #5000ff, #28007f) 1;
+    outline: 3px solid #100010;
+    margin: 14px 3px;
+    line-height: 1.15;
+  }
+  .mc-tooltip .t-head { display: flex; gap: 12px; align-items: center; }
+  .mc-tooltip .t-icon { font-size: 40px; width: 56px; height: 56px; display: grid; place-items: center; background: #8b8b8b; box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff; }
+  .mc-tooltip .t-name { font-size: 30px; color: #fff; }
+  .mc-tooltip .t-name.aqua { color: #55ffff; }
+  .mc-tooltip .t-lore { font-size: 22px; color: #aaa; margin-top: 6px; }
+  .mc-tooltip .t-lore b { color: #ffff55; font-weight: normal; }
+  .mc-tooltip .t-mod { font-size: 20px; color: #5555ff; font-style: italic; margin-top: 4px; }
+  .t-label { font-family: 'Press Start 2P', monospace; font-size: 9px; color: #ff55ff; margin-top: 18px; }
+
+  /* Fortschritt-Toast */
+  .toast {
+    display: flex; gap: 12px; align-items: center;
+    background: #212121; border: 3px solid #555; box-shadow: inset 0 0 0 2px #000, 0 4px 0 rgba(0,0,0,.4);
+    padding: 10px 12px; margin-top: 10px; font-family: 'VT323', monospace;
+  }
+  .toast .ti { font-size: 30px; width: 46px; height: 46px; display: grid; place-items: center; background: #3a3a3a; border: 2px solid #000; flex-shrink: 0; }
+  .toast .tt { color: #ffff55; font-size: 20px; line-height: 1; }
+  .toast.challenge .tt { color: #ff55ff; }
+  .toast .tn { color: #fff; font-size: 24px; line-height: 1.1; }
+  .toast .tx { color: #aaa; font-size: 18px; line-height: 1; }
+
+  /* Gauge (Stressometer / Tacho) */
+  .gauge-wrap { text-align: center; margin: 4px auto 0; max-width: 260px; }
+  .gauge-wrap svg { width: 100%; height: auto; display: block; }
+  .gauge-wrap .needle { transform-origin: 100px 104px; animation: needle 1.6s cubic-bezier(.2,.9,.25,1.15) forwards; transform: rotate(-90deg); }
+  @keyframes needle { from { transform: rotate(-90deg); } to { transform: rotate(var(--a)); } }
+  .gauge-wrap .glabel { font-family: 'Press Start 2P', monospace; font-size: 9px; opacity: .85; margin-top: -4px; }
+
+  .travel-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+  .tb { display: grid; grid-template-columns: 28px 92px 1fr 70px; align-items: center; gap: 8px; font-size: 13px; }
+  .tb .track { height: 14px; background: rgba(0,0,0,.35); border: 2px solid rgba(0,0,0,.5); position: relative; overflow: hidden; }
+  .tb .fill { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(-45deg, #e8e8e0 0 5px, #b8b8b0 5px 10px); }
+  .tb .km { font-family: 'VT323', monospace; font-size: 20px; text-align: right; }
+
+  .fun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .fun { background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.15); padding: 10px; position: relative; }
+  .fun .fi { font-size: 22px; }
+  .fun .fv { font-family: 'VT323', monospace; font-size: 30px; line-height: 1; display: block; }
+  .fun .fl { font-size: 12px; line-height: 1.3; opacity: .9; }
+  .fun .top { position: absolute; top: 6px; right: 6px; font-size: 10px; font-weight: 800; background: var(--gold); color: #2a1c05; padding: 1px 5px; }
+
+  .persona-badge { width: 150px; height: 150px; margin: 10px auto 18px; display: grid; place-items: center; font-size: 76px; position: relative; }
+  .persona-badge .ring { position: absolute; inset: -26px; }
+  .persona-name { font-family: 'Press Start 2P', monospace; font-size: 18px; line-height: 1.6; text-align: center; text-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+  .persona-text { text-align: center; font-size: 15px; margin-top: 12px; line-height: 1.6; }
+  .persona-why { text-align: center; font-size: 13px; opacity: .85; margin-top: 12px; }
+  .pop-in { animation: popIn .8s cubic-bezier(.2,1.4,.4,1) both; animation-delay: .35s; }
+  @keyframes popIn { from { transform: scale(0) rotate(-180deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .death-title { font-family: 'VT323', monospace; font-size: 54px; text-align: center; line-height: 1; text-shadow: 4px 4px 0 #3f0000; margin-bottom: 10px; }
+  .death-score { text-align: center; font-family: 'VT323', monospace; font-size: 26px; }
+  .death-score b { color: #ffff55; font-weight: normal; }
+  .death-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .death-btns .mc-btn { width: 100%; }
+
+  .sum-card { padding: 16px; }
+  .sum-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .sum-top .nm { font-family: 'Press Start 2P', monospace; font-size: 13px; line-height: 1.5; word-break: break-all; }
+  .sum-top .ps { font-size: 13px; opacity: .9; }
+  .sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sum-grid > div { background: rgba(0,0,0,.3); padding: 7px 9px; }
+  .sum-grid .l { font-size: 10px; text-transform: uppercase; opacity: .8; font-weight: 700; letter-spacing: .4px; }
+  .sum-grid .v { font-family: 'VT323', monospace; font-size: 22px; line-height: 1.05; word-break: break-word; }
+  .sum-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .sum-actions .mc-btn { width: 100%; font-size: 22px; }
+
+  /* Slide-Themen */
+  .th-intro   { background: radial-gradient(circle at 50% 30%, #2c2c55, #0b0b18 70%); }
+  .th-brass   { background: linear-gradient(170deg, #8a6420 0%, #5c3f0f 55%, #2e1f06 100%); }
+  .th-andesite{ background: linear-gradient(170deg, #7c7f79 0%, #4a4c48 60%, #2b2c29 100%); }
+  .th-cave    { background: radial-gradient(circle at 70% 20%, #3b3b4b, #16161f 70%); }
+  .th-copper  { background: linear-gradient(170deg, #c8683e 0%, #8a3e1f 50%, #2f6e62 120%); }
+  .th-items   { background: linear-gradient(170deg, #2a0f3f 0%, #140820 70%); }
+  .th-mods    { background: linear-gradient(170deg, #1f7a3a 0%, #0f3d1d 60%, #081a0e 100%); }
+  .th-create  { background: radial-gradient(circle at 50% 35%, #3e4f63, #151b24 75%); }
+  .th-combat  { background: linear-gradient(170deg, #6b1414 0%, #2d0909 70%); }
+  .th-death   { background: linear-gradient(180deg, rgba(110,0,0,.95), rgba(60,0,0,.98)); }
+  .th-fun     { background: linear-gradient(170deg, #22113f 0%, #0f0820 75%); }
+  .th-adv     { background: linear-gradient(170deg, #2a4a1a 0%, #122108 75%); }
+  .th-summary { background: radial-gradient(circle at 50% 0%, #3a2c10, #0b0b14 70%); }
+  .th-cave::after, .th-intro::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .7;
+    background-image:
+      radial-gradient(3px 3px at 15% 25%, #4af7f7, transparent),
+      radial-gradient(3px 3px at 80% 60%, #ffd700, transparent),
+      radial-gradient(3px 3px at 40% 85%, #c8683e, transparent),
+      radial-gradient(2px 2px at 65% 15%, #fff, transparent),
+      radial-gradient(3px 3px at 25% 65%, #55ff55, transparent);
+  }
+
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: #888; line-height: 1.9; margin-top: 30px; }
+
+  @media (max-width: 600px) {
+    .site-tab { font-size: 8px; padding: 10px 10px; }
+    .subtab { font-size: 9px; padding: 12px 10px; }
+    .podium { min-height: 220px; }
+    .pod .block { font-size: 16px; }
+    .pod.p1 .block { height: 105px; } .pod.p2 .block { height: 78px; } .pod.p3 .block { height: 58px; }
+    .tb { grid-template-columns: 24px 80px 1fr 62px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Seiten-Tabs -->
+  <nav class="site-tabs" aria-label="Seiten">
+    <a class="site-tab" href="./">⚙️ Modpack</a>
+    <a class="site-tab active" href="wrapped.html" aria-current="page">🎁 Create: FreundeSMP 4 Wrapped</a>
+  </nav>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="cog-row" id="headerCogs"></div>
+    <div class="site-title">CREATE: FREUNDESMP 4<span class="wr">WRAPPED</span></div>
+    <div class="subtitle">&gt;&gt;&gt; DEINE SEASON IN ZAHLEN, ZAHNRÄDERN UND TODEN &lt;&lt;&lt;</div>
+  </div>
+
+  <div class="subtabs" role="tablist">
+    <button class="subtab active" data-view="mine" role="tab">🎁 Mein Wrapped</button>
+    <button class="subtab" data-view="lb" role="tab">🏆 Leaderboard</button>
+  </div>
+
+  <div id="demoBanner"></div>
+
+  <!-- Status (Laden / Fehler) -->
+  <div id="status" class="status"></div>
+
+  <!-- Ansicht: Mein Wrapped -->
+  <section class="view active" id="view-mine" hidden>
+    <div class="casing brass">
+      <div class="pick-title">▶ Wer bist du? Gib deinen Minecraft-Namen ein.</div>
+      <div class="pick-row">
+        <input id="nameInput" list="playerList" placeholder="z.B. DoktorCraft" autocomplete="off" spellcheck="false" aria-label="Minecraft-Name">
+        <button class="mc-btn go" id="goBtn">Wrapped starten ▶</button>
+      </div>
+      <datalist id="playerList"></datalist>
+      <div class="pick-err" id="pickErr"></div>
+      <div class="pick-hint">…oder wähle unten einfach jemanden aus. Spionieren ist ausdrücklich erlaubt.</div>
+    </div>
+    <div class="player-grid" id="playerGrid"></div>
+  </section>
+
+  <!-- Ansicht: Leaderboard -->
+  <section class="view" id="view-lb" hidden>
+    <div class="lb-totals" id="lbTotals"></div>
+    <div class="lb-section-title">⚙️ RANGLISTE ⚙️</div>
+    <div class="lb-chips" id="lbChips"></div>
+    <div class="casing" id="lbBoard"></div>
+    <div class="lb-section-title">🏆 HALL OF FAME 🏆</div>
+    <div class="hof-grid" id="hofGrid"></div>
+  </section>
+
+  <div class="footer">
+    Daten direkt aus den Minecraft-Statistikdateien von Create: FreundeSMP 4.<br>
+    Alle Angaben ohne Gewähr. Besonders die Tode. Die stimmen leider.
+  </div>
+</div>
+
+<!-- Story-Overlay -->
+<div class="story" id="story" aria-hidden="true">
+  <div class="story-frame" id="storyFrame">
+    <div class="story-top">
+      <div class="progress" id="progress"></div>
+      <div class="story-who">
+        <img class="head" id="storyHead" alt="" onerror="this.onerror=null;this.src=BLANK">
+        <span id="storyName"></span>
+        <div class="story-btns">
+          <button class="icon-btn" id="storyClose" title="Schliessen (Esc)" aria-label="Schliessen">✕</button>
+        </div>
+      </div>
+    </div>
+    <button class="nav-arrow l" id="navPrev" aria-label="Zurück">◀</button>
+    <button class="nav-arrow r" id="navNext" aria-label="Weiter">▶</button>
+    <div class="slide" id="slide"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   KONFIGURATION
+   ---------------------------------------------------------------------
+   Lege die Server-Dateien so ins Repo, wie sie auf dem Server liegen, z.B.
+     world/stats/<uuid>.json
+     world/advancements/<uuid>.json
+   Der Ordner wird automatisch gefunden. Falls mehrere Welten im Repo sind,
+   trage hier den Ordner ein (z.B. 'season4/world').
+   Optional: eine usercache.json oder names.json ({"<uuid>": "Name"}) im
+   selben Ordner – sonst werden die Namen online über die UUID aufgelöst.
+   ===================================================================== */
+const CONFIG = {
+  owner: 'DoktorCraft',
+  repo: 'Create-FreundeSMP-5',
+  branch: 'main',
+  dataFolder: '',
+};
+
+const LOC = 'de-CH';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = w => w ? w[0].toUpperCase() + w.slice(1) : w;
+const fmt = n => Math.round(n || 0).toLocaleString(LOC);
+const fmtD = (n, d = 1) => (n || 0).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtBig = n => n >= 1e6 ? (n / 1e6).toLocaleString(LOC, { maximumFractionDigits: 1 }) + ' Mio.' : fmt(n);
+const fmtDate = d => d ? d.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' }) : 'unbekannt';
+const sumObj = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+const params = new URLSearchParams(location.search);
+const DEMO = params.has('demo');
+
+/* ---------- Zahnrad-SVG ---------- */
+function gearPoints(teeth, rO, rI) {
+  const pts = [], step = Math.PI * 2 / teeth;
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    [[rI, 0], [rI, .2], [rO, .32], [rO, .68], [rI, .8]].forEach(([r, f]) => {
+      const ang = a + f * step;
+      pts.push([Math.cos(ang) * r, Math.sin(ang) * r]);
+    });
+  }
+  return pts;
+}
+function gearSVG({ teeth = 12, size = 80, fill = '#d9a441', edge = '#5c3f0f', hub = '#8b8d88', cls = '' } = {}) {
+  const pts = gearPoints(teeth, 48, 39).map(p => p.map(v => v.toFixed(2)).join(' ')).join(' L ');
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="-50 -50 100 100" aria-hidden="true">
+    <path d="M ${pts} Z" fill="${fill}" stroke="${edge}" stroke-width="3" stroke-linejoin="round"/>
+    <circle r="27" fill="none" stroke="${edge}" stroke-width="3" opacity=".55"/>
+    <circle r="18" fill="${edge}" opacity=".35"/>
+    <rect x="-9" y="-9" width="18" height="18" fill="${hub}" stroke="#2b2c29" stroke-width="3"/>
+    <rect x="-4" y="-4" width="8" height="8" fill="#5f615c"/>
+  </svg>`;
+}
+$('#headerCogs').innerHTML =
+  gearSVG({ teeth: 8, size: 46, fill: '#a87b4a', edge: '#4a2f12', cls: 'spin-rev' }) +
+  `<div style="margin:0 -6px">${gearSVG({ teeth: 14, size: 70, cls: 'spin' })}</div>` +
+  gearSVG({ teeth: 8, size: 46, fill: '#a87b4a', edge: '#4a2f12', cls: 'spin-rev' });
+
+/* ---------- Namen & Icons ---------- */
+const MOD_NAMES = {
+  minecraft: 'Minecraft', create: 'Create', railways: "Create: Steam 'n' Rails", tfmg: 'Create: TFMG',
+  createbigcannons: 'Create Big Cannons', createaddition: 'Create Crafts & Additions', create_new_age: 'Create: New Age',
+  createdeco: 'Create Deco', create_enchantment_industry: 'Create: Enchantment Industry', create_sa: 'Create Stuff & Additions',
+  createdieselgenerators: 'Create: Diesel Generators', create_connected: 'Create: Connected', copycats: 'Create: Copycats+',
+  design_decor: 'Create: Design n\' Decor', mekanism: 'Mekanism', mekanismgenerators: 'Mekanism Generators', ae2: 'Applied Energistics 2',
+  farmersdelight: "Farmer's Delight", ars_nouveau: 'Ars Nouveau', alexscaves: "Alex's Caves", alexsmobs: "Alex's Mobs",
+  sophisticatedbackpacks: 'Sophisticated Backpacks', storagedrawers: 'Storage Drawers', ftbchunks: 'FTB Chunks', ftbquests: 'FTB Quests',
+  overgeared: 'Overgeared', supplementaries: 'Supplementaries', quark: 'Quark', waystones: 'Waystones', immersiveengineering: 'Immersive Engineering',
+  thermal: 'Thermal', botania: 'Botania', cataclysm: 'L_Ender\'s Cataclysm', tconstruct: "Tinkers' Construct", rocknstone: "Rock n' Stone",
+  northstar: 'Create: Northstar', pointblank: 'Pointblank', relics: 'Relics', botanypots: 'Botany Pots', bettercombat: 'Better Combat',
+};
+const CREATE_NS = new Set(['create', 'railways', 'tfmg', 'createbigcannons', 'createaddition', 'create_new_age', 'createdeco', 'copycats', 'design_decor', 'createdieselgenerators', 'petrolpark', 'destroy', 'northstar']);
+const isCreateNs = ns => CREATE_NS.has(ns) || ns.startsWith('create');
+const nsOf = id => id.includes(':') ? id.split(':')[0] : 'minecraft';
+const modName = ns => MOD_NAMES[ns] || ns.split(/[_-]/).map(cap).join(' ');
+function prettyId(id) {
+  const p = id.includes(':') ? id.slice(id.indexOf(':') + 1) : id;
+  return p.split('/').pop().split(/[_.]/).filter(Boolean).map(cap).join(' ');
+}
+const ICONS = [
+  [/diamond/, '💎'], [/emerald/, '💚'], [/netherite|ancient_debris/, '🟪'], [/redstone/, '🔴'], [/lapis/, '🔷'], [/coal/, '⚫'],
+  [/gold|brass/, '🟨'], [/copper/, '🟧'], [/zinc/, '🔘'], [/steel/, '🔩'], [/iron/, '⬜'], [/_ore$/, '💠'],
+  [/cogwheel|gear/, '⚙️'], [/shaft|axle/, '📏'], [/belt/, '➰'], [/casing/, '📦'], [/wrench/, '🔧'], [/goggles/, '🥽'],
+  [/track|rail/, '🛤️'], [/train|locomotive|controls|bogey/, '🚂'], [/water_wheel|windmill|sail/, '🌀'], [/press|mixer|basin|depot|deployer|drill|saw|funnel|tunnel|chute|pump|pipe|tank/, '🏭'],
+  [/blaze/, '🔥'], [/torch|lantern|campfire/, '🔥'], [/pickaxe/, '⛏️'], [/_sword/, '🗡️'], [/_axe/, '🪓'], [/shovel|spade/, '🥄'], [/_hoe/, '🌱'],
+  [/bow|arrow/, '🏹'], [/shield/, '🛡️'], [/helmet|chestplate|leggings|boots/, '🦺'], [/elytra/, '🪂'], [/bucket/, '🪣'],
+  [/bread|beef|steak|pork|chicken|mutton|cod|salmon|apple|carrot|potato|cookie|pie|stew|soup|melon|berries|cake|meal|sandwich|burger/, '🍖'],
+  [/log|wood|planks|stem|hyphae|ladder|scaffold/, '🪵'], [/leaves|sapling|flower|grass$|fern|vine|moss/, '🌿'], [/glass|pane/, '🪟'],
+  [/chest|barrel|vault|drawer|crate|shulker/, '🧰'], [/door|trapdoor|gate|fence/, '🚪'], [/sand|gravel|dirt|clay|mud|soil|farmland|grass_block/, '🟫'],
+  [/stone|cobble|andesite|granite|diorite|deepslate|tuff|basalt|blackstone|brick|tile|calcite|netherrack|end_stone|obsidian/, '🪨'],
+  [/wool|carpet|bed/, '🛏️'], [/book|paper|map/, '📖'], [/ender_pearl|ender_eye/, '🟢'], [/firework|rocket/, '🎆'], [/potion|bottle/, '🧪'],
+];
+const iconFor = id => { const p = prettyId(id).toLowerCase().replace(/ /g, '_'); for (const [re, ic] of ICONS) if (re.test(p)) return ic; return '🟦'; };
+const MOB_ICONS = { zombie: '🧟', husk: '🧟', drowned: '🧟', zombie_villager: '🧟', skeleton: '💀', stray: '💀', wither_skeleton: '💀', creeper: '💥', spider: '🕷️', cave_spider: '🕷️', enderman: '👁️', slime: '🟢', magma_cube: '🟧', witch: '🧙', blaze: '🔥', ghast: '👻', phantom: '🦇', bat: '🦇', piglin: '🐷', zombified_piglin: '🐷', piglin_brute: '🐷', hoglin: '🐗', pillager: '🏹', vindicator: '🪓', evoker: '🧙', ravager: '🦏', guardian: '🐡', elder_guardian: '🐡', wither: '☠️', ender_dragon: '🐉', warden: '👹', silverfish: '🐛', endermite: '🐛', cow: '🐄', pig: '🐖', sheep: '🐑', chicken: '🐔', rabbit: '🐇', horse: '🐎', villager: '🧑‍🌾', iron_golem: '🗿', wolf: '🐺', fox: '🦊', bee: '🐝', goat: '🐐', axolotl: '🦎', squid: '🦑', glow_squid: '🦑', cod: '🐟', salmon: '🐟', tropical_fish: '🐠', player: '🧍', shulker: '📦', vex: '👼', breeze: '🌪️' };
+const mobIcon = id => MOB_ICONS[id.split(':').pop()] || (nsOf(id) === 'minecraft' ? '👾' : '🐲');
+
+const TRAVEL = {
+  walk: ['🚶', 'Gehen'], sprint: ['🏃', 'Sprinten'], crouch: ['🥷', 'Schleichen'], swim: ['🏊', 'Schwimmen'],
+  walk_on_water: ['🌊', 'Im Wasser'], walk_under_water: ['🤿', 'Unter Wasser'], boat: ['⛵', 'Boot'], minecart: ['🛒', 'Lore'],
+  horse: ['🐎', 'Pferd'], pig: ['🐖', 'Schwein'], strider: ['🔥', 'Strider'], aviate: ['🪂', 'Elytra'], fly: ['🕊️', 'Fliegen'],
+  climb: ['🧗', 'Klettern'], happy_ghast: ['👻', 'Ghast'],
+};
+
+/* ---------- Laden ---------- */
+async function fetchJSON(url, ms = 15000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const rawUrl = path => `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${path.split('/').map(encodeURIComponent).join('/')}`;
+
+async function listRepoFiles() {
+  const key = 'fsmp4-tree';
+  try {
+    const c = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (c && Date.now() - c.t < 5 * 60e3) return c.paths;
+  } catch (e) {}
+  let j;
+  try {
+    j = await fetchJSON(`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`);
+  } catch (e) {
+    throw new Error('Die Dateiliste von GitHub konnte nicht geladen werden (' + e.message + '). Evtl. ist das GitHub-Limit erreicht – in ein paar Minuten nochmal versuchen.');
+  }
+  const paths = (j.tree || []).filter(x => x.type === 'blob').map(x => x.path);
+  try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), paths })); } catch (e) {}
+  return paths;
+}
+
+function findDataFiles(paths) {
+  const re = /^(?:(.*)\/)?(stats|advancements)\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.json$/;
+  const folders = {};
+  for (const path of paths) {
+    const m = path.match(re);
+    if (!m) continue;
+    const folder = m[1] || '';
+    const f = folders[folder] ||= { stats: {}, advancements: {} };
+    f[m[2]][m[3].toLowerCase()] = path;
+  }
+  const want = CONFIG.dataFolder.replace(/^\/+|\/+$/g, '');
+  let folder = want in folders ? want : null;
+  if (folder === null) {
+    folder = Object.keys(folders).sort((a, b) => Object.keys(folders[b].stats).length - Object.keys(folders[a].stats).length)[0];
+  }
+  if (folder === undefined) return null;
+  const parent = folder.includes('/') ? folder.slice(0, folder.lastIndexOf('/')) : '';
+  const nameFile = ['usercache.json', 'names.json']
+    .flatMap(n => [folder ? `${folder}/${n}` : n, parent ? `${parent}/${n}` : n, n])
+    .find(p => paths.includes(p));
+  return { folder, ...folders[folder], nameFile };
+}
+
+function namesFrom(json) {
+  const out = {};
+  if (Array.isArray(json)) json.forEach(e => e && e.uuid && e.name && (out[e.uuid.toLowerCase()] = e.name));
+  else if (json && typeof json === 'object') Object.entries(json).forEach(([k, v]) => typeof v === 'string' && (out[k.toLowerCase()] = v));
+  return out;
+}
+
+async function lookupName(uuid) {
+  const tries = [
+    async () => (await fetchJSON(`https://playerdb.co/api/player/minecraft/${uuid}`, 7000))?.data?.player?.username,
+    async () => (await fetchJSON(`https://api.ashcon.app/mojang/v2/user/${uuid}`, 7000))?.username,
+  ];
+  for (const t of tries) { try { const n = await t(); if (n) return n; } catch (e) {} }
+  return null;
+}
+async function resolveNames(uuids, known) {
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem('fsmp4-names') || '{}'); } catch (e) {}
+  const out = {};
+  await Promise.all(uuids.map(async u => {
+    if (known[u]) { out[u] = known[u]; return; }
+    if (cache[u]) { out[u] = cache[u]; return; }
+    const n = await lookupName(u);
+    if (n) out[u] = cache[u] = n;
+  }));
+  try { localStorage.setItem('fsmp4-names', JSON.stringify(cache)); } catch (e) {}
+  return out;
+}
+
+async function loadReal() {
+  setStatus('Suche Statistiken im Repo…');
+  const paths = await listRepoFiles();
+  const files = findDataFiles(paths);
+  if (!files || !Object.keys(files.stats).length) return null;
+  const uuids = Object.keys(files.stats);
+  setStatus(`Lade ${uuids.length} Spieler… (Rotationsstress wird berechnet)`);
+  let known = {};
+  if (files.nameFile) { try { known = namesFrom(await fetchJSON(rawUrl(files.nameFile))); } catch (e) {} }
+  const [entries, names] = await Promise.all([
+    Promise.all(uuids.map(async u => {
+      const [stats, adv] = await Promise.all([
+        fetchJSON(rawUrl(files.stats[u])).catch(() => null),
+        files.advancements[u] ? fetchJSON(rawUrl(files.advancements[u])).catch(() => null) : null,
+      ]);
+      return { uuid: u, stats, adv };
+    })),
+    resolveNames(uuids, known),
+  ]);
+  return entries.filter(e => e.stats).map(e => ({ ...e, name: names[e.uuid] || `Spieler-${e.uuid.slice(0, 6)}` }));
+}
+
+/* ---------- Auswerten ---------- */
+function parseStats(json) {
+  const s = (json && json.stats) || {};
+  const cat = k => s['minecraft:' + k] || {};
+  return {
+    custom: cat('custom'), mined: cat('mined'), used: cat('used'), crafted: cat('crafted'), broken: cat('broken'),
+    picked_up: cat('picked_up'), dropped: cat('dropped'), killed: cat('killed'), killed_by: cat('killed_by'),
+  };
+}
+function parseMcDate(s) {
+  if (typeof s !== 'string') return null;
+  const m = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) ([+-]\d\d)(\d\d)$/.exec(s);
+  const d = m ? new Date(`${m[1]}T${m[2]}${m[3]}:${m[4]}`) : new Date(s);
+  return isNaN(d) ? null : d;
+}
+function parseAdv(json) {
+  let first = null, last = null;
+  const done = [];
+  for (const [id, v] of Object.entries(json || {})) {
+    if (!v || typeof v !== 'object') continue;
+    let latest = null;
+    for (const t of Object.values(v.criteria || {})) {
+      const d = parseMcDate(t);
+      if (!d) continue;
+      if (!first || d < first) first = d;
+      if (!last || d > last) last = d;
+      if (!latest || d > latest) latest = d;
+    }
+    if (v.done && !/(^|:)recipes\//.test(id) && !/\/root$/.test(id)) done.push({ id, time: latest });
+  }
+  return { first, last, done };
+}
+
+const TOOL_RE = /(_pickaxe|_axe|_shovel|_spade|_hoe|_sword|_helmet|_chestplate|_leggings|_boots|^bow$|crossbow|trident|shield|bucket|wrench|goggles|_ingot|_nugget|_sheet$|_dust|^apple|bread|steak|beef|porkchop|chicken|mutton|^potato|baked_potato|^carrot|cookie|_seeds|flint_and_steel|shears|fishing_rod|ender_pearl|ender_eye|firework|elytra|_boat|minecart|^egg$|snowball|compass|^map$|filled_map|book|potion|bottle|_stew|_soup|_pie|spawn_egg|_on_a_stick|bone_meal|arrow|totem|name_tag|lead$|_meal$|sandwich|burger|_bucket$)/;
+const BLOCK_RE = /(_block$|_planks|_log$|_wood$|_stem$|_stairs|_slab|_wall$|_fence|_door|_trapdoor|glass|_pane|_ore$|casing|cogwheel|^shaft|_shaft|_bricks?$|_tiles?$|_carpet|_wool|concrete|terracotta|torch|lantern|chest$|barrel|rail$|_rails?$|track$|^dirt|^stone$|cobble|andesite$|granite$|diorite$|deepslate$|^sand$|^gravel|_leaves|_sapling|scaffolding|ladder|vault|tank$|depot|funnel|tunnel|chute|gearbox|_pipe$|pump$|press$|mixer$|_saw$|drill$|deployer|bearing|piston|belt_connector|water_wheel|windmill|sail$|basin|_bed$|crafting_table|furnace|smoker|anvil|hopper|dropper|dispenser|observer|lamp|^glowstone|^netherrack|^obsidian|_pillar|_frame$|_post$|_block_|^grass_block)/;
+function isBlock(id, blockSet) {
+  const p = id.includes(':') ? id.split(':')[1] : id;
+  if (TOOL_RE.test(p)) return false;
+  return blockSet.has(id) || BLOCK_RE.test(p);
+}
+const filterObj = (o, f) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => f(k)));
+const topN = (o, n = 5) => Object.entries(o || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(([id, v]) => ({ id, v }));
+const CROPS = /(wheat|carrots|potatoes|beetroots|melon$|pumpkin$|sugar_cane|nether_wart|sweet_berry|cocoa|cabbage|tomato|onion|rice)/;
+
+function derive(r, blockSet) {
+  const s = parseStats(r.stats);
+  const { custom, mined, used, crafted, killed, killed_by, broken, picked_up } = s;
+  const c = k => +custom['minecraft:' + k] || 0;
+  const ticks = c('play_time') || c('play_one_minute');
+  const travel = [];
+  let totalCm = 0;
+  for (const [k, v] of Object.entries(custom)) {
+    if (!k.endsWith('_one_cm')) continue;
+    const short = k.split(':').pop().replace(/_one_cm$/, '');
+    if (short === 'fall') continue;
+    totalCm += +v || 0;
+    if (v > 0) travel.push({ key: short, km: v / 1e5 });
+  }
+  travel.sort((a, b) => b.km - a.km);
+  const walkedCm = ['walk', 'sprint', 'crouch', 'walk_on_water', 'walk_under_water'].reduce((a, k) => a + c(k + '_one_cm'), 0);
+  const isBlk = id => isBlock(id, blockSet);
+  const placedObj = filterObj(used, isBlk);
+  const itemObj = filterObj(used, id => !isBlk(id));
+
+  const modCount = {};
+  for (const o of [mined, used, crafted]) for (const [k, v] of Object.entries(o)) modCount[nsOf(k)] = (modCount[nsOf(k)] || 0) + (+v || 0);
+  const modTotal = sumObj(modCount);
+  const mods = Object.entries(modCount).filter(([ns, v]) => ns !== 'minecraft' && v > 0).sort((a, b) => b[1] - a[1]).map(([ns, v]) => ({ ns, v }));
+
+  const createAll = {};
+  for (const o of [mined, used, crafted]) for (const [k, v] of Object.entries(o)) if (isCreateNs(nsOf(k))) createAll[k] = (createAll[k] || 0) + (+v || 0);
+  const kineticIds = ['create:shaft', 'create:cogwheel', 'create:large_cogwheel', 'create:gearbox', 'create:vertical_gearbox', 'create:belt_connector', 'create:encased_chain_drive', 'create:adjustable_chain_gearshift', 'create:clutch', 'create:gearshift'];
+
+  const adv = r.adv ? parseAdv(r.adv) : null;
+  const sneakTicks = c('sneak_time');
+
+  return {
+    uuid: r.uuid, name: r.name, demo: !!r.demo,
+    ticks, hours: ticks / 72000,
+    walkedKm: walkedCm / 1e5, totalKm: totalCm / 1e5, travel,
+    mined: sumObj(mined), minedTop: topN(mined),
+    placed: sumObj(placedObj), placedTop: topN(placedObj),
+    usedItemTop: topN(itemObj), usedItems: sumObj(itemObj),
+    crafted: sumObj(crafted), craftedTop: topN(crafted),
+    mobKills: c('mob_kills'), playerKills: c('player_kills'), killedTop: topN(killed, 3),
+    deaths: c('deaths'), killedByTop: topN(killed_by, 3), sinceDeathH: c('time_since_death') / 72000,
+    dmgDealt: c('damage_dealt') / 20, dmgTaken: c('damage_taken') / 20,
+    jumps: c('jump'), sleep: c('sleep_in_bed'), fish: c('fish_caught'), bred: c('animals_bred'), trades: c('traded_with_villager'),
+    enchants: c('enchant_item'), chests: c('open_chest') + c('open_barrel') + c('open_shulker_box'), cake: c('eat_cake_slice'),
+    leaves: c('leave_game'), drops: c('drop'), sneakH: sneakTicks / 72000, toolsBroken: sumObj(broken), pickedUp: sumObj(picked_up),
+    mods, vanillaShare: modTotal ? (modCount.minecraft || 0) / modTotal : 0,
+    createScore: sumObj(createAll), createTop: topN(createAll, 3),
+    createCrafted: sumObj(filterObj(crafted, k => isCreateNs(nsOf(k)))),
+    kinetics: kineticIds.reduce((a, k) => a + (+used[k] || 0), 0),
+    diamonds: (+mined['minecraft:diamond_ore'] || 0) + (+mined['minecraft:deepslate_diamond_ore'] || 0),
+    logs: sumObj(filterObj(mined, k => /(_log|_stem)$/.test(k))),
+    farm: c('animals_bred') + c('fish_caught') + sumObj(filterObj(mined, k => CROPS.test(k))),
+    hasAdv: !!adv, adv: adv ? adv.done.length : 0,
+    advCreate: adv ? adv.done.filter(d => isCreateNs(nsOf(d.id))).length : 0,
+    advDone: adv ? adv.done : [],
+    firstJoin: adv?.first || null, lastSeen: adv?.last || null,
+  };
+}
+
+const METRICS = [
+  { key: 'hours', label: 'Spielzeit', icon: '⏱️', f: v => fmtD(v) + ' h' },
+  { key: 'walkedKm', label: 'Zu Fuss gelaufen', icon: '🚶', f: v => fmtD(v) + ' km' },
+  { key: 'totalKm', label: 'Gereist (gesamt)', icon: '🧭', f: v => fmtD(v) + ' km' },
+  { key: 'mined', label: 'Blöcke abgebaut', icon: '⛏️', f: fmt },
+  { key: 'placed', label: 'Blöcke platziert', icon: '🧱', f: fmt },
+  { key: 'crafted', label: 'Items gecraftet', icon: '🛠️', f: fmt },
+  { key: 'createScore', label: 'Create-Aktionen', icon: '⚙️', f: fmt },
+  { key: 'kinetics', label: 'Wellen & Zahnräder verbaut', icon: '🔩', f: fmt },
+  { key: 'mobKills', label: 'Mob-Kills', icon: '⚔️', f: fmt },
+  { key: 'deaths', label: 'Tode', icon: '💀', f: fmt },
+  { key: 'dmgDealt', label: 'Schaden ausgeteilt', icon: '🗡️', f: v => fmt(v) + ' ❤' },
+  { key: 'dmgTaken', label: 'Schaden kassiert', icon: '🩹', f: v => fmt(v) + ' ❤' },
+  { key: 'adv', label: 'Advancements', icon: '🏆', f: fmt },
+  { key: 'diamonds', label: 'Diamanten abgebaut', icon: '💎', f: fmt },
+  { key: 'logs', label: 'Bäume gefällt', icon: '🪵', f: fmt },
+  { key: 'jumps', label: 'Sprünge', icon: '🐇', f: fmt },
+  { key: 'fish', label: 'Fische geangelt', icon: '🎣', f: fmt },
+  { key: 'sleep', label: 'Nächte geschlafen', icon: '🛏️', f: fmt },
+  { key: 'chests', label: 'Truhen geöffnet', icon: '📦', f: fmt },
+  { key: 'leaves', label: 'Spiel verlassen', icon: '🚪', f: fmt },
+];
+const metric = k => METRICS.find(m => m.key === k);
+
+const PERSONAS = [
+  { key: 'createScore', w: 1.15, icon: '⚙️', name: 'Der Chefingenieur', color: '#d9a441', text: 'Wellen, Zahnräder, Riemen – bei dir hat sich immer etwas gedreht. Andere spielen Minecraft, du baust Fabriken.', why: 'Create-Aktionen' },
+  { key: 'mined', w: 1, icon: '⛏️', name: 'Der Tunnelgräber', color: '#7d7f7a', text: 'Wo andere Berge sehen, siehst du Rohstoffe. Die halbe Overworld liegt vermutlich in deinen Truhen.', why: 'abgebaute Blöcke' },
+  { key: 'placed', w: 1, icon: '🧱', name: 'Der Baumeister', color: '#c8683e', text: 'Block für Block hast du die Map geprägt. Wenn jemand fragt «Wer hat das gebaut?» – meistens du.', why: 'platzierte Blöcke' },
+  { key: 'mobKills', w: 1, icon: '⚔️', name: 'Der Mob-Schreck', color: '#b3262a', text: 'Zombies erzählen sich Gruselgeschichten über dich. Nachts warst du der gefährlichste Mob auf dem Server.', why: 'Mob-Kills' },
+  { key: 'totalKm', w: 1, icon: '🧭', name: 'Der Weltenbummler', color: '#3f8fd2', text: 'Hinter dem nächsten Hügel könnte ja noch etwas sein. Du hast nachgeschaut. Bei jedem einzelnen Hügel.', why: 'gereiste Kilometer' },
+  { key: 'crafted', w: .95, icon: '🛠️', name: 'Die Werkbank auf Beinen', color: '#8b5a2b', text: 'Rohstoffe rein, Zeug raus. Deine Werkbank hat diese Season Überstunden geschoben.', why: 'gecraftete Items' },
+  { key: 'farm', w: 1, icon: '🌾', name: 'Der Grossbauer', color: '#5a8a1f', text: 'Felder, Tiere, Fische – während andere Stahl gekocht haben, hast du den Server satt gemacht.', why: 'Ernte, Zucht & Fischerei' },
+  { key: 'deaths', w: .9, icon: '💀', name: 'Der Pechvogel', color: '#7a0000', text: 'Lava, Creeper, Fallschaden – du hast alles mindestens einmal ausprobiert. Die Respawn-Taste ist abgenutzt.', why: 'Tode' },
+];
+const TOURIST = { icon: '🧳', name: 'Der Tourist', color: '#4a9a9a', text: 'Kurz reingeschaut, Aussicht genossen, wieder weg. Nächste Season bleibst du länger – versprochen?', why: 'Spielzeit' };
+
+function build(raw) {
+  const blockSet = new Set();
+  raw.forEach(r => Object.keys(parseStats(r.stats).mined).forEach(k => blockSet.add(k)));
+  const players = raw.map(r => derive(r, blockSet));
+  const N = players.length;
+  const keys = new Set([...METRICS.map(m => m.key), ...PERSONAS.map(p => p.key), 'farm', 'bred', 'trades', 'enchants', 'cake', 'drops', 'sneakH', 'toolsBroken', 'pickedUp', 'playerKills', 'advCreate']);
+  const S = { players, N, max: {}, avg: {}, sum: {}, advHolders: {}, withAdv: players.filter(p => p.hasAdv).length };
+  for (const k of keys) {
+    const vals = players.map(p => p[k] || 0);
+    S.max[k] = Math.max(0, ...vals);
+    S.sum[k] = vals.reduce((a, b) => a + b, 0);
+    S.avg[k] = S.sum[k] / (N || 1);
+  }
+  players.forEach(p => p.advDone.forEach(d => S.advHolders[d.id] = (S.advHolders[d.id] || 0) + 1));
+  const starts = players.map(p => p.firstJoin).filter(Boolean);
+  S.seasonStart = starts.length ? new Date(Math.min(...starts)) : null;
+  players.forEach(p => {
+    const scored = PERSONAS.filter(x => S.max[x.key] > 0).map(x => ({ ...x, score: (p[x.key] || 0) / S.max[x.key] * x.w })).sort((a, b) => b.score - a.score);
+    const tourist = N > 2 && S.max.hours > 0 && p.hours < S.max.hours * 0.12;
+    p.persona = tourist ? TOURIST : (scored[0] || TOURIST);
+    p.persona2 = tourist ? scored[0] : scored[1];
+  });
+  players.sort((a, b) => a.name.localeCompare(b.name, 'de', { sensitivity: 'base' }));
+  return S;
+}
+const rankOf = (p, key, S) => 1 + S.players.filter(q => (q[key] || 0) > (p[key] || 0)).length;
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const headId = p => p.demo ? p.name : p.uuid.replace(/-/g, '');
+const headUrl = (p, size = 64) => `https://mc-heads.net/avatar/${encodeURIComponent(headId(p))}/${size}`;
+const headImg = (p, cls = '', size = 64) => `<img class="head ${cls}" src="${headUrl(p, size)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=BLANK">`;
+
+/* ---------- Demo-Daten ---------- */
+function demoRaw() {
+  let seed = 4242;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const R = (a, b) => Math.floor(a + rnd() * (b - a));
+  const hex = n => Array.from({ length: n }, () => '0123456789abcdef'[R(0, 16)]).join('');
+  const names = ['DoktorCraft', 'ZahnradZombie42', 'LokomotivLarry', 'RotationsRene', 'SteinTeamOpfer', 'AndesitAnna', 'BrassBaron', 'WasserradWilli', 'KupferKarl', 'StahlMonopol'];
+  const profiles = [
+    { act: 1.0, create: 1.6, mine: 1.1, fight: .8, travel: .9, die: .6 }, { act: .7, create: .6, mine: .8, fight: 1.6, travel: 1.1, die: 1.4 },
+    { act: .9, create: 1.2, mine: .6, fight: .5, travel: 1.9, die: .7 }, { act: .8, create: 1.8, mine: .7, fight: .4, travel: .6, die: .5 },
+    { act: .25, create: .2, mine: .5, fight: .4, travel: .4, die: 2.2 }, { act: .6, create: .7, mine: .5, fight: .6, travel: .7, die: .8, build: 2.2 },
+    { act: 1.2, create: 1.3, mine: 1.7, fight: .9, travel: .8, die: .9 }, { act: .5, create: .4, mine: .5, fight: .5, travel: .6, die: .7, farm: 3 },
+    { act: .08, create: .2, mine: .2, fight: .2, travel: .3, die: .4 }, { act: 1.1, create: 1.1, mine: 1.4, fight: 1.1, travel: 1, die: 1 },
+  ];
+  const minedPool = ['minecraft:stone', 'minecraft:deepslate', 'minecraft:andesite', 'minecraft:dirt', 'minecraft:oak_log', 'minecraft:spruce_log', 'minecraft:iron_ore', 'minecraft:deepslate_iron_ore', 'minecraft:coal_ore', 'minecraft:diamond_ore', 'minecraft:deepslate_diamond_ore', 'create:zinc_ore', 'minecraft:gravel', 'minecraft:netherrack', 'create:andesite_casing', 'create:shaft'];
+  const usedBlocks = ['create:shaft', 'create:cogwheel', 'create:large_cogwheel', 'create:andesite_casing', 'create:brass_casing', 'create:belt_connector', 'create:track', 'minecraft:stone_bricks', 'minecraft:oak_planks', 'minecraft:glass', 'minecraft:torch', 'createdeco:andesite_sheet_metal', 'minecraft:cobblestone', 'create:mechanical_press', 'create:depot'];
+  const usedItems = ['minecraft:iron_pickaxe', 'minecraft:diamond_pickaxe', 'create:wrench', 'minecraft:bread', 'minecraft:cooked_beef', 'minecraft:ender_pearl', 'minecraft:diamond_sword', 'farmersdelight:beef_stew', 'create:builders_tea'];
+  const craftPool = ['create:shaft', 'create:cogwheel', 'create:andesite_alloy', 'create:andesite_casing', 'minecraft:oak_planks', 'minecraft:stick', 'minecraft:torch', 'create:brass_casing', 'railways:track_spruce', 'tfmg:steel_ingot', 'createaddition:copper_wire'];
+  const mobs = ['minecraft:zombie', 'minecraft:skeleton', 'minecraft:creeper', 'minecraft:spider', 'minecraft:enderman', 'minecraft:cow', 'minecraft:blaze', 'minecraft:drowned'];
+  const killers = ['minecraft:zombie', 'minecraft:skeleton', 'minecraft:creeper', 'minecraft:lava', 'minecraft:wither_skeleton', 'minecraft:player', 'minecraft:drowned'];
+  const advPool = ['minecraft:story/mine_stone', 'minecraft:story/smelt_iron', 'minecraft:story/enter_the_nether', 'minecraft:story/mine_diamond', 'minecraft:nether/find_fortress', 'minecraft:adventure/kill_a_mob', 'minecraft:end/kill_dragon', 'minecraft:husbandry/tame_an_animal', 'create:andesite_alloy', 'create:shifting_gears', 'create:belt', 'create:water_wheel', 'create:brass', 'create:train', 'create:conductor', 'create:stressometer', 'create:steam_engine', 'create:wrench_goggles'];
+  const pad = n => String(n).padStart(2, '0');
+  const ts = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} +0100`;
+  const start = new Date(2025, 8, 6, 18, 0, 0);
+  return names.map((name, i) => {
+    const P = profiles[i], a = P.act;
+    const pick = (pool, n, scale, mult = 1) => Object.fromEntries(pool.filter(() => rnd() < .85).slice(0, n).map(k => [k, Math.max(1, Math.round(R(10, scale) * a * mult * (k.startsWith('create') || k.startsWith('railways') || k.startsWith('tfmg') ? P.create : 1)))]));
+    const mined = pick(minedPool, 16, 9000, P.mine);
+    if (P.farm) { mined['minecraft:wheat'] = R(3000, 6000); mined['minecraft:carrots'] = R(1000, 3000); }
+    const custom = {
+      'minecraft:play_time': Math.round(R(60, 280) * a * 72000), 'minecraft:walk_one_cm': Math.round(R(120, 400) * a * P.travel * 1e5 * .55),
+      'minecraft:sprint_one_cm': Math.round(R(80, 300) * a * P.travel * 1e5 * .5), 'minecraft:crouch_one_cm': R(1, 6) * 1e5, 'minecraft:swim_one_cm': Math.round(R(2, 25) * a * 1e5),
+      'minecraft:boat_one_cm': Math.round(R(0, 30) * a * 1e5), 'minecraft:minecart_one_cm': Math.round(R(0, 60) * a * P.create * 1e5), 'minecraft:aviate_one_cm': Math.round(R(0, 200) * a * P.travel * 1e5 * (rnd() < .5 ? 1 : 0)),
+      'minecraft:fall_one_cm': R(1, 9) * 1e5, 'minecraft:climb_one_cm': R(1, 4) * 1e5, 'minecraft:jump': Math.round(R(8000, 40000) * a),
+      'minecraft:mob_kills': Math.round(R(300, 1800) * a * P.fight), 'minecraft:player_kills': R(0, 6), 'minecraft:deaths': Math.max(0, Math.round(R(5, 45) * P.die * Math.max(a, .4))),
+      'minecraft:damage_dealt': Math.round(R(20000, 90000) * a * P.fight), 'minecraft:damage_taken': Math.round(R(8000, 40000) * a * P.die),
+      'minecraft:sleep_in_bed': Math.round(R(5, 60) * a), 'minecraft:fish_caught': P.farm ? R(200, 500) : R(0, 30), 'minecraft:animals_bred': Math.round(R(10, 200) * a * (P.farm || 1)),
+      'minecraft:traded_with_villager': R(0, 120), 'minecraft:enchant_item': R(0, 40), 'minecraft:open_chest': Math.round(R(800, 5000) * a), 'minecraft:open_barrel': R(0, 400),
+      'minecraft:eat_cake_slice': R(0, 14), 'minecraft:leave_game': Math.round(R(30, 160) * Math.max(a, .3)), 'minecraft:drop': Math.round(R(200, 3000) * a),
+      'minecraft:sneak_time': Math.round(R(1, 8) * 72000 * a), 'minecraft:time_since_death': R(1, 40) * 72000,
+    };
+    const used = { ...pick(usedBlocks, 15, 4000, P.build || 1), ...pick(usedItems, 9, 3000) };
+    const crafted = pick(craftPool, 11, 2500);
+    const killed = pick(mobs, 8, 500, P.fight);
+    const killed_by = pick(killers, 4, 8, P.die);
+    const join = new Date(start.getTime() + (i === 8 ? 40 : R(0, 9)) * 864e5 + R(0, 5) * 3600e3);
+    const adv = {};
+    advPool.forEach((id, k) => {
+      if (rnd() > .25 + a * .6 && k > 0) return;
+      const t = new Date(join.getTime() + R(0, 70) * 864e5 * Math.min(1, a + .1) + k * 3600e3);
+      adv[id] = { criteria: { done: ts(t) }, done: true };
+    });
+    adv['minecraft:recipes/misc/stick'] = { criteria: { has_planks: ts(join) }, done: true };
+    adv.DataVersion = 3465;
+    const uuid = `${hex(8)}-${hex(4)}-4${hex(3)}-a${hex(3)}-${hex(12)}`;
+    return { uuid, name, demo: true, stats: { stats: { 'minecraft:custom': custom, 'minecraft:mined': mined, 'minecraft:used': used, 'minecraft:crafted': crafted, 'minecraft:killed': killed, 'minecraft:killed_by': killed_by, 'minecraft:broken': { 'minecraft:iron_pickaxe': R(0, 30) } }, DataVersion: 3465 }, adv };
+  });
+}
+
+/* ---------- UI: Status, Tabs ---------- */
+let S = null;
+function setStatus(msg, extra = '') {
+  $('#status').innerHTML = msg ? `${gearSVG({ teeth: 12, size: 64, cls: 'spin' })}<div class="msg">${msg}</div>${extra}` : '';
+}
+function showView(v) {
+  $$('.subtab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $$('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+  const u = new URL(location.href);
+  if (v === 'lb') u.searchParams.set('tab', 'leaderboard'); else u.searchParams.delete('tab');
+  history.replaceState(null, '', u);
+}
+$$('.subtab').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+/* ---------- UI: Auswahl ---------- */
+function renderPicker() {
+  $('#playerList').innerHTML = S.players.map(p => `<option value="${esc(p.name)}">`).join('');
+  $('#playerGrid').innerHTML = S.players.map((p, i) => `
+    <button class="player-card" data-i="${i}">
+      ${headImg(p)}
+      <span class="nm">${esc(p.name)}</span>
+      <span class="hr">${fmtD(p.hours)} h gespielt</span>
+    </button>`).join('');
+  $$('.player-card').forEach(b => b.addEventListener('click', () => openStory(S.players[+b.dataset.i])));
+}
+function findPlayer(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return null;
+  return S.players.find(p => p.name.toLowerCase() === q) || S.players.find(p => p.uuid === q) || null;
+}
+function tryStart() {
+  const q = $('#nameInput').value;
+  const p = findPlayer(q);
+  if (p) { $('#pickErr').textContent = ''; openStory(p); return; }
+  const close = S.players.filter(x => x.name.toLowerCase().includes(q.trim().toLowerCase()));
+  $('#pickErr').textContent = q.trim()
+    ? (close.length === 1 ? `Meintest du «${close[0].name}»?` : `«${q.trim()}» hat auf FreundeSMP 4 nie gespielt. Oder hat sich vertippt. Wahrscheinlich vertippt.`)
+    : 'Gib zuerst einen Namen ein.';
+  if (close.length === 1) $('#nameInput').value = close[0].name;
+}
+$('#goBtn').addEventListener('click', tryStart);
+$('#nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryStart(); });
+
+/* ---------- UI: Leaderboard ---------- */
+let lbKey = 'hours';
+function renderLeaderboard() {
+  const totals = [
+    ['👥', S.N, 'Spieler'], ['⏱️', fmt(S.sum.hours) + ' h', 'Spielzeit gesamt'], ['🧭', fmt(S.sum.totalKm) + ' km', 'gemeinsam gereist'],
+    ['⛏️', fmtBig(S.sum.mined), 'Blöcke abgebaut'], ['⚔️', fmtBig(S.sum.mobKills), 'Mobs besiegt'], ['💀', fmt(S.sum.deaths), 'Tode insgesamt'],
+  ];
+  $('#lbTotals').innerHTML = totals.map(([i, v, l], k) => `<div class="casing ${k % 2 ? 'brass' : ''} lb-total"><span class="l">${i} ${l}</span><span class="v">${v}</span></div>`).join('');
+  const avail = METRICS.filter(m => S.max[m.key] > 0);
+  if (!avail.find(m => m.key === lbKey)) lbKey = avail[0]?.key;
+  $('#lbChips').innerHTML = avail.map(m => `<button class="chip ${m.key === lbKey ? 'active' : ''}" data-k="${m.key}">${m.icon} ${m.label}</button>`).join('');
+  $$('#lbChips .chip').forEach(b => b.addEventListener('click', () => { lbKey = b.dataset.k; renderLeaderboard(); }));
+  renderBoard();
+  $('#hofGrid').innerHTML = avail.map((m, k) => {
+    const best = [...S.players].sort((a, b) => (b[m.key] || 0) - (a[m.key] || 0))[0];
+    return `<div class="casing ${['', 'brass', 'copper'][k % 3]} hof" data-u="${best.uuid}">
+      ${headImg(best, 'sm')}
+      <div><div class="t">${m.icon} ${m.label}</div><div class="n">${esc(best.name)}</div><div class="v">${m.f(best[m.key])}</div></div>
+    </div>`;
+  }).join('');
+  $$('#hofGrid .hof').forEach(el => el.addEventListener('click', () => openStory(S.players.find(p => p.uuid === el.dataset.u))));
+}
+function renderBoard() {
+  const m = metric(lbKey);
+  const sorted = [...S.players].sort((a, b) => (b[m.key] || 0) - (a[m.key] || 0));
+  const max = sorted[0]?.[m.key] || 1;
+  const pod = (p, place) => p ? `<div class="pod p${place}" data-u="${p.uuid}">
+      <span class="crown">${place === 1 ? '👑' : ''}</span>
+      ${headImg(p)}
+      <div class="nm">${esc(p.name)}</div>
+      <div class="val">${m.f(p[m.key])}</div>
+      <div class="block">${place}</div>
+    </div>` : '<div class="pod"></div>';
+  $('#lbBoard').innerHTML = `
+    <div class="podium">${pod(sorted[1], 2)}${pod(sorted[0], 1)}${pod(sorted[2], 3)}</div>
+    <ol class="lb-list">${sorted.slice(3).map((p, i) => `
+      <li class="lb-row" data-u="${p.uuid}">
+        <span class="bar" style="width:${((p[m.key] || 0) / max * 100).toFixed(1)}%"></span>
+        <span class="rk">#${rankOf(p, m.key, S)}</span>${headImg(p, 'sm')}
+        <span class="nm">${esc(p.name)}</span><span class="val">${m.f(p[m.key])}</span>
+      </li>`).join('')}</ol>`;
+  $$('#lbBoard [data-u]').forEach(el => el.addEventListener('click', () => openStory(S.players.find(p => p.uuid === el.dataset.u))));
+}
+
+/* ---------- Slide-Bausteine ---------- */
+const K = (t, d = 0) => `<div class="s-kicker rise" style="--d:${d}">${t}</div>`;
+const T = (t, d = 1) => `<h2 class="s-title rise" style="--d:${d}">${t}</h2>`;
+const H = (v, unit, dec = 0, d = 2) => `<div class="s-hero rise" style="--d:${d}"><span data-count="${v}" data-dec="${dec}">0</span><small>${unit}</small></div>`;
+const P_ = (t, d = 3) => `<p class="s-sub rise" style="--d:${d}">${t}</p>`;
+const modTag = id => nsOf(id) !== 'minecraft' ? `<span class="modtag">${esc(modName(nsOf(id)))}</span>` : '';
+function rankLine(p, key, d = 4, opt = {}) {
+  const v = p[key] || 0;
+  if (!v || S.N < 2) return '';
+  const r = rankOf(p, key, S);
+  const pct = Math.max(1, Math.round(r / S.N * 100));
+  const what = opt.what ? ` ${opt.what}` : '';
+  let txt = r === 1 ? `🥇 Platz 1${what} auf dem ganzen Server!` : r === 2 ? `🥈 Platz 2${what} auf dem Server` : r === 3 ? `🥉 Platz 3${what} auf dem Server` : `Platz ${r} von ${S.N}${what}`;
+  if (r > 3 && pct <= 34) txt += ` · Top ${pct} %`;
+  const avg = S.avg[key];
+  let cmp = '';
+  if (avg > 0) {
+    const ratio = v / avg;
+    cmp = ratio >= 1.95 ? `▲ ${fmtD(ratio)}× so viel wie der Server-Schnitt` : ratio >= 1 ? `▲ ${fmt((ratio - 1) * 100)} % über dem Server-Schnitt` : `▼ ${fmt((1 - ratio) * 100)} % unter dem Server-Schnitt`;
+  }
+  return `<div class="s-rank rise" style="--d:${d}"><b>${txt}</b>${cmp ? `<span>${cmp}</span>` : ''}</div>`;
+}
+function list(items, fv, d = 4, iconFn = iconFor) {
+  if (!items.length) return '';
+  const max = items[0].v || 1;
+  return `<ol class="s-list rise" style="--d:${d}">${items.map((it, i) => `
+    <li><span class="li-rank">${i + 1}</span><span class="li-icon">${iconFn(it.id)}</span>
+    <span class="li-name">${esc(prettyId(it.id))}${modTag(it.id)}</span><span class="li-val">${fv(it.v)}</span>
+    <i style="width:${(it.v / max * 100).toFixed(1)}%"></i></li>`).join('')}</ol>`;
+}
+function gauge(ratio, label, d = 3) {
+  const a = (-90 + 180 * Math.max(0, Math.min(1, ratio))).toFixed(1);
+  const arc = (from, to, col) => {
+    const pt = t => { const ang = Math.PI * (1 - t); return [100 + 80 * Math.cos(ang), 104 - 80 * Math.sin(ang)]; };
+    const [x1, y1] = pt(from), [x2, y2] = pt(to);
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A80 80 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="16" fill="none"/>`;
+  };
+  return `<div class="gauge-wrap rise" style="--d:${d}">
+    <svg viewBox="0 0 200 120">
+      <path d="M12 104 A88 88 0 0 1 188 104" stroke="#1d1d1d" stroke-width="30" fill="none"/>
+      ${arc(0, .5, '#5aaa2a')}${arc(.5, .8, '#e0c030')}${arc(.8, 1, '#d23a2a')}
+      <g class="needle" style="--a:${a}deg"><rect x="97" y="30" width="6" height="76" fill="#eee" stroke="#222" stroke-width="2"/></g>
+      <rect x="86" y="94" width="28" height="22" fill="${'#8b8d88'}" stroke="#222" stroke-width="3"/>
+    </svg>
+    <div class="glabel">${label}</div>
+  </div>`;
+}
+function deco(pos) {
+  return `<div class="deco" style="${pos}">${gearSVG({ teeth: 16, size: 220, cls: 'spin' })}</div>`;
+}
+function kmCompare(km) {
+  if (km < 1) return `Das sind ${fmt(km * 1000)} Blöcke. Ein gemütlicher Spaziergang.`;
+  const refs = [
+    [42.2, 'einen Marathon'], [120, 'die Strecke Zürich–Bern'], [280, 'die Strecke Genf–Zürich'], [880, 'die Strecke Zürich–Berlin'],
+    [1600, 'die Strecke Zürich–Rom und halb zurück'], [3700, 'die Strecke Zürich–Moskau'], [6300, 'die Strecke Zürich–New York'],
+  ];
+  let best = null;
+  for (const r of refs) if (km >= r[0]) best = r;
+  if (!best) return `Das sind ${fmt(km * 1000)} Blöcke – oder ${fmtD(km / 0.4, 0)} Runden auf einer 400-m-Bahn.`;
+  const x = km / best[0];
+  return `Das sind ${fmt(km * 1000)} Blöcke – ${x < 1.15 ? 'ungefähr' : fmtD(x) + '×'} ${best[1]}.`;
+}
+
+/* ---------- Slides ---------- */
+function buildSlides(p) {
+  const out = [];
+  const add = (theme, html, extra = {}) => out.push({ theme, html, ...extra });
+  const dayOf = d => S.seasonStart && d ? Math.floor((d - S.seasonStart) / 864e5) + 1 : null;
+
+  // 1 Intro
+  add('intro', `${deco('right:-70px;bottom:-60px')}${deco('left:-90px;top:60px')}
+    <div style="text-align:center">
+      ${K('Create: FreundeSMP 4 · Wrapped')}
+      <div class="rise" style="--d:1">${headImg(p, 'lg', 128)}</div>
+      ${T(`Hey ${esc(p.name)}!`, 2)}
+      ${P_('Die Zahnräder stehen still, Season 4 ist Geschichte. Zeit nachzuzählen, was du so getrieben hast.', 3)}
+      <div class="s-hint rise" style="--d:5">Tippe rechts zum Weiterdrehen ▶</div>
+    </div>`);
+
+  // 2 Spielzeit
+  const h = p.hours;
+  const ttl = h > 200 ? 'Du hast quasi hier gewohnt.' : h > 80 ? 'Ein echter Stammgast.' : h > 20 ? 'Du hast regelmässig vorbeigeschaut.' : 'Kurz, aber intensiv.';
+  const jd = dayOf(p.firstJoin);
+  add('brass', `${deco('right:-80px;top:40px')}
+    ${K('Kapitel 1 · Spielzeit')}${T(ttl)}${H(h, 'Stunden gespielt', 1)}
+    ${P_(`Das sind <b>${fmtD(h / 24)} Tage</b> am Stück – oder <b>${fmtD(h / 8.4)}</b> Arbeitstage. Dein Chef wäre stolz. Oder besorgt.`)}
+    ${p.firstJoin ? `<div class="s-info rise" style="--d:4">
+      <div><div class="l">Erster Join</div><div class="v">${fmtDate(p.firstJoin)}</div>${jd ? `<div class="l" style="text-transform:none">Tag ${jd} der Season</div>` : ''}</div>
+      <div><div class="l">Zuletzt aktiv</div><div class="v">${fmtDate(p.lastSeen)}</div></div>
+    </div>` : ''}
+    ${rankLine(p, 'hours', 5)}`);
+
+  // 3 Unterwegs
+  if (p.totalKm > 0) {
+    const tv = p.travel.filter(t => t.km >= 0.05).slice(0, 6);
+    const tmax = tv[0]?.km || 1;
+    add('andesite', `
+      ${K('Kapitel 2 · Unterwegs')}${T('Deine Füsse haben gearbeitet.')}
+      ${H(p.walkedKm, 'km zu Fuss', 1)}
+      ${P_(kmCompare(p.walkedKm))}
+      ${gauge(p.totalKm / (S.max.totalKm || 1), `TACHO · ${fmtD(p.totalKm)} KM GESAMT`, 4)}
+      <div class="travel-bars rise" style="--d:5">${tv.map(t => {
+        const [ic, lb] = TRAVEL[t.key] || ['🧭', prettyId(t.key)];
+        return `<div class="tb"><span>${ic}</span><span>${lb}</span><span class="track"><span class="fill" style="width:${(t.km / tmax * 100).toFixed(1)}%"></span></span><span class="km">${fmtD(t.km)} km</span></div>`;
+      }).join('')}</div>
+      ${rankLine(p, 'walkedKm', 6, { what: 'beim Laufen' })}`);
+  }
+
+  // 4 Abbau
+  if (p.mined > 0) {
+    const t0 = p.minedTop[0];
+    add('cave', `
+      ${K('Kapitel 3 · Abbau')}${T(p.mined > 100000 ? 'Die Welt hat Löcher. Wegen dir.' : 'Spitzhacke im Dauereinsatz.')}
+      ${H(p.mined, 'Blöcke abgebaut')}
+      ${P_(`Dein Lieblingsopfer: <b>${esc(prettyId(t0.id))}</b> – ${fmt(t0.v)} Stück.${p.diamonds ? ` Dabei sind dir <b>${fmt(p.diamonds)} Diamanten</b> über den Weg gelaufen. 💎` : ''}`)}
+      ${list(p.minedTop, fmt, 4)}
+      ${rankLine(p, 'mined', 5)}`);
+  }
+
+  // 5 Bauen
+  if (p.placed > 0) {
+    const b = p.placedTop[0];
+    add('copper', `
+      ${K('Kapitel 4 · Bauen')}${T('Most Used Block')}
+      <div class="mc-tooltip rise" style="--d:2">
+        <div class="t-head"><div class="t-icon">${iconFor(b.id)}</div><div><div class="t-name aqua">${esc(prettyId(b.id))}</div><div class="t-mod">${esc(modName(nsOf(b.id)))}</div></div></div>
+        <div class="t-lore">Platziert: <b>${fmt(b.v)}×</b></div>
+      </div>
+      ${H(p.placed, 'Blöcke insgesamt platziert', 0, 3)}
+      ${list(p.placedTop.slice(1), fmt, 4)}
+      ${rankLine(p, 'placed', 5)}`);
+  }
+
+  // 6 Items
+  if (p.usedItemTop.length || p.craftedTop.length) {
+    const it = p.usedItemTop[0], cr = p.craftedTop[0];
+    const tip = (x, label, verb) => `<div class="t-label rise" style="--d:${label === 'MOST USED ITEM' ? 1 : 3}">${label}</div>
+      <div class="mc-tooltip rise" style="--d:${label === 'MOST USED ITEM' ? 2 : 4}">
+        <div class="t-head"><div class="t-icon">${iconFor(x.id)}</div><div><div class="t-name">${esc(prettyId(x.id))}</div><div class="t-mod">${esc(modName(nsOf(x.id)))}</div></div></div>
+        <div class="t-lore">${verb}: <b>${fmt(x.v)}×</b></div>
+      </div>`;
+    add('items', `
+      ${K('Kapitel 5 · Inventar')}
+      ${it ? tip(it, 'MOST USED ITEM', 'Benutzt') : ''}
+      ${cr ? tip(cr, 'MOST CRAFTED ITEM', 'Gecraftet') : ''}
+      ${P_(`Insgesamt hast du <b>${fmt(p.crafted)}</b> Items gecraftet${p.toolsBroken ? ` und <b>${fmt(p.toolsBroken)}</b> Werkzeuge zu Schrott verarbeitet` : ''}.`, 5)}
+      ${rankLine(p, 'crafted', 6, { what: 'beim Craften' })}`);
+  }
+
+  // 7 Top Mods
+  if (p.mods.length) {
+    const m = p.mods.slice(0, 5), mmax = m[0].v;
+    add('mods', `
+      ${K('Kapitel 6 · Deine Top Mods')}${T('Deine Nummer 1:')}
+      <div class="s-hero rise" style="--d:2;font-size:clamp(44px,13vw,64px);word-break:normal">${esc(modName(m[0].ns))}</div>
+      <ol class="s-list rise" style="--d:3">${m.map((x, i) => `<li><span class="li-rank">${i + 1}</span><span class="li-icon">${isCreateNs(x.ns) ? '⚙️' : '🧩'}</span><span class="li-name">${esc(modName(x.ns))}</span><span class="li-val">${fmtBig(x.v)}</span><i style="width:${(x.v / mmax * 100).toFixed(1)}%"></i></li>`).join('')}</ol>
+      ${P_(`Gezählt wurden abgebaute, platzierte, benutzte und gecraftete Dinge pro Mod. Nur <b>${fmt(p.vanillaShare * 100)} %</b> davon war reines Vanilla-Minecraft.`, 4)}`);
+  }
+
+  // 8 Create
+  {
+    const ratio = S.max.createScore ? p.createScore / S.max.createScore : 0;
+    const lvl = ratio > .8 ? 'ÜBERLASTET' : ratio > .5 ? 'HOCH' : ratio > .2 ? 'MITTEL' : 'NIEDRIG';
+    const ct = p.createTop[0];
+    add('create', `${deco('left:-100px;bottom:-80px')}
+      ${K('Kapitel 7 · Create')}
+      ${T(p.createScore ? `Rotationsstress: ${lvl}` : 'Kein einziges Zahnrad?!')}
+      ${gauge(ratio, 'STRESSOMETER', 2)}
+      ${p.createScore ? `${H(p.createScore, 'Create-Aktionen', 0, 3)}
+        ${P_(`Abgebaut, platziert, benutzt und gecraftet – alles aus Create und seinen Addons.${ct ? ` Dein Lieblingsteil: <b>${esc(prettyId(ct.id))}</b>${modTag(ct.id)} (${fmt(ct.v)}×).` : ''}`)}
+        <div class="s-info rise" style="--d:4">
+          <div><div class="l">Wellen & Zahnräder verbaut</div><div class="v">${fmt(p.kinetics)}</div></div>
+          <div><div class="l">Create-Items gecraftet</div><div class="v">${fmt(p.createCrafted)}</div></div>
+          ${p.hasAdv ? `<div><div class="l">Create-Advancements</div><div class="v">${fmt(p.advCreate)}</div></div>` : ''}
+          <div><div class="l">Gereist per Lore/Zug</div><div class="v">${fmtD((p.travel.find(t => t.key === 'minecart')?.km) || 0)} km</div></div>
+        </div>
+        ${rankLine(p, 'createScore', 5)}`
+        : P_('Auf einem Create-Server. Respekt. Das muss man erst mal schaffen.')}`);
+  }
+
+  // 9 Kampf
+  if (p.mobKills > 0 || p.dmgDealt > 0) {
+    const kt = p.killedTop[0];
+    add('combat', `
+      ${K('Kapitel 8 · Kampf')}${T(p.mobKills > 1000 ? 'Mobs haben Angst vor dir.' : 'Du hast dich gewehrt.')}
+      ${H(p.mobKills, 'Mobs besiegt')}
+      ${kt ? P_(`Am häufigsten erwischt hat es <b>${mobIcon(kt.id)} ${esc(prettyId(kt.id))}</b> – ${fmt(kt.v)}-mal. Die Familie trauert.`) : ''}
+      ${list(p.killedTop, fmt, 4, mobIcon)}
+      <div class="s-info rise" style="--d:5">
+        <div><div class="l">Schaden ausgeteilt</div><div class="v">${fmt(p.dmgDealt)} ❤</div></div>
+        <div><div class="l">Schaden kassiert</div><div class="v">${fmt(p.dmgTaken)} ❤</div></div>
+        ${p.playerKills ? `<div><div class="l">PvP-Kills</div><div class="v">${fmt(p.playerKills)} 🧍</div></div>` : ''}
+      </div>
+      ${rankLine(p, 'mobKills', 6)}`);
+  }
+
+  // 10 Tode (Death Screen)
+  {
+    const nem = p.killedByTop[0];
+    const r = rankOf(p, 'deaths', S);
+    add('death', `
+      <div class="death-title rise" style="--d:0">${p.deaths ? 'Du bist gestorben!' : 'Unsterblich!'}</div>
+      <div class="death-score rise" style="--d:1">${p.deaths ? `Und zwar <b>${fmt(p.deaths)}</b>-mal.` : 'Kein einziger Tod. Bist du sicher, dass du gespielt hast?'}</div>
+      ${p.deaths ? `
+        <div class="s-hero rise" style="--d:2;text-align:center">${'💀'}</div>
+        ${nem ? P_(`Dein Erzfeind: <b>${mobIcon(nem.id)} ${esc(prettyId(nem.id))}</b> hat dich ${fmt(nem.v)}-mal erledigt.`, 3) : ''}
+        ${S.N > 1 ? P_(r === 1 ? '🏆 Damit bist du offiziell <b>der Pechvogel der Season</b> – niemand ist öfter gestorben.' : `Damit landest du auf <b>Platz ${r} von ${S.N}</b> der Todesliste.`, 4) : ''}
+        ${p.sinceDeathH > 0 ? P_(`Seit deinem letzten Tod hast du <b>${fmtD(p.sinceDeathH)} h</b> überlebt.`, 5) : ''}` : ''}
+      <div class="death-btns rise" style="--d:6">
+        <button class="mc-btn" data-act="next">Respawn</button>
+        <button class="mc-btn" data-act="close">Titelbildschirm</button>
+      </div>`);
+  }
+
+  // 11 Kuriositäten
+  {
+    const FUN = [
+      ['jumps', '🐇', 'Mal gesprungen'], ['sleep', '🛏️', 'Nächte geschlafen'], ['fish', '🎣', 'Fische geangelt'], ['bred', '🐄', 'Tiere gezüchtet'],
+      ['trades', '🧑‍🌾', 'Villager-Deals'], ['enchants', '✨', 'Items verzaubert'], ['chests', '📦', 'Truhen geöffnet'], ['cake', '🍰', 'Kuchenstücke gegessen'],
+      ['leaves', '🚪', 'Mal das Spiel verlassen (Rage-Quits?)'], ['drops', '🗑️', 'Items weggeworfen'], ['sneakH', '🥷', 'Stunden geschlichen', 1],
+      ['pickedUp', '🧲', 'Items aufgesammelt'], ['logs', '🪵', 'Baumstämme gefällt'],
+    ].filter(f => (p[f[0]] || 0) > 0).map(f => ({ f, r: rankOf(p, f[0], S) })).sort((a, b) => a.r - b.r).slice(0, 8);
+    if (FUN.length) add('fun', `
+      ${K('Kapitel 9 · Kuriositäten')}${T('Dinge, nach denen niemand gefragt hat.')}
+      <div class="fun-grid">${FUN.map(({ f, r }, i) => `<div class="fun rise" style="--d:${2 + i * .5}">
+        ${r === 1 && S.N > 1 ? '<span class="top">#1</span>' : ''}<span class="fi">${f[1]}</span>
+        <span class="fv">${f[3] ? fmtD(p[f[0]]) : fmt(p[f[0]])}</span><span class="fl">${f[2]}</span></div>`).join('')}</div>`);
+  }
+
+  // 12 Advancements
+  if (p.hasAdv && p.advDone.length) {
+    const withT = p.advDone.filter(d => d.time).sort((a, b) => a.time - b.time);
+    const rarest = [...p.advDone].sort((a, b) => (S.advHolders[a.id] || 0) - (S.advHolders[b.id] || 0))[0];
+    const rc = S.advHolders[rarest.id] || 1;
+    const toast = (cls, title, d, sub, d2) => `<div class="toast ${cls} rise" style="--d:${d2}"><div class="ti">${d.id.startsWith('create') ? '⚙️' : '🏆'}</div><div><div class="tt">${title}</div><div class="tn">${esc(prettyId(d.id))}</div><div class="tx">${sub}</div></div></div>`;
+    add('adv', `
+      ${K('Kapitel 10 · Fortschritte')}${T('Fortschritt erzielt!')}
+      ${H(p.adv, 'Advancements geschafft', 0, 2)}
+      ${toast('challenge', 'Dein seltenster Fortschritt', rarest, S.withAdv > 1 ? (rc === 1 ? 'Das hat sonst niemand geschafft!' : `nur ${rc} von ${S.withAdv} Spielern`) : '', 3)}
+      ${withT[0] ? toast('', 'Dein erster Fortschritt', withT[0], fmtDate(withT[0].time), 4) : ''}
+      ${withT.length > 1 ? toast('', 'Dein letzter Fortschritt', withT[withT.length - 1], fmtDate(withT[withT.length - 1].time), 5) : ''}
+      ${rankLine(p, 'adv', 6)}`);
+  }
+
+  // 13 Persona
+  {
+    const ps = p.persona;
+    add('persona', `
+      <div style="text-align:center">
+        ${K('Dein Spielertyp für Season 4')}
+        <div class="persona-badge casing brass pop-in"><div class="ring spin">${gearSVG({ teeth: 18, size: 202, fill: 'rgba(255,255,255,.08)', edge: 'rgba(255,255,255,.35)', hub: 'transparent' })}</div><span style="position:relative">${ps.icon}</span></div>
+        <div class="persona-name rise" style="--d:5">${esc(ps.name)}</div>
+        <div class="persona-text rise" style="--d:6">${ps.text}</div>
+        <div class="persona-why rise" style="--d:7">Berechnet aus deinen ${ps.why} im Vergleich zum Server.${p.persona2 && p.persona2.name !== ps.name ? `<br>Mit einem Hauch von <b>${p.persona2.icon} ${esc(p.persona2.name)}</b>.` : ''}</div>
+      </div>`, { bg: `radial-gradient(circle at 50% 35%, ${ps.color}, #0b0b14 75%)` });
+  }
+
+  // 14 Zusammenfassung
+  {
+    const blk = p.placedTop[0], itm = p.usedItemTop[0];
+    add('summary', `
+      ${K('Season 4 · Zusammenfassung')}
+      <div class="casing brass sum-card rise" style="--d:1">
+        <div class="sum-top">${headImg(p, '', 64)}<div><div class="nm">${esc(p.name)}</div><div class="ps">${p.persona.icon} ${esc(p.persona.name)}</div></div></div>
+        <div class="sum-grid">
+          <div><div class="l">Spielzeit</div><div class="v">${fmtD(p.hours)} h</div></div>
+          <div><div class="l">Zu Fuss</div><div class="v">${fmtD(p.walkedKm)} km</div></div>
+          <div><div class="l">Abgebaut</div><div class="v">${fmt(p.mined)}</div></div>
+          <div><div class="l">Platziert</div><div class="v">${fmt(p.placed)}</div></div>
+          <div><div class="l">Mob-Kills</div><div class="v">${fmt(p.mobKills)}</div></div>
+          <div><div class="l">Tode</div><div class="v">${fmt(p.deaths)}</div></div>
+          <div><div class="l">Top Block</div><div class="v">${blk ? esc(prettyId(blk.id)) : '–'}</div></div>
+          <div><div class="l">Top Item</div><div class="v">${itm ? esc(prettyId(itm.id)) : '–'}</div></div>
+        </div>
+      </div>
+      <div class="sum-actions rise" style="--d:3">
+        <button class="mc-btn brassy" data-act="share">📸 Als Bild speichern</button>
+        <button class="mc-btn" data-act="restart">🔁 Nochmal ansehen</button>
+        <button class="mc-btn" data-act="lb">🏆 Zum Leaderboard</button>
+        <button class="mc-btn" data-act="close">✕ Anderen Spieler wählen</button>
+      </div>`);
+  }
+  return out;
+}
+
+/* ---------- Story-Steuerung ---------- */
+const story = { p: null, slides: [], i: 0 };
+function openStory(p) {
+  if (!p) return;
+  story.p = p;
+  story.slides = buildSlides(p);
+  story.i = 0;
+  $('#storyHead').src = headUrl(p, 32);
+  $('#storyName').textContent = p.name;
+  $('#progress').innerHTML = story.slides.map(() => '<div class="seg"></div>').join('');
+  $('#story').classList.add('open');
+  $('#story').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const u = new URL(location.href);
+  u.searchParams.set('player', p.name);
+  history.replaceState(null, '', u);
+  renderSlide();
+}
+function closeStory() {
+  $('#story').classList.remove('open');
+  $('#story').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  const u = new URL(location.href);
+  u.searchParams.delete('player');
+  history.replaceState(null, '', u);
+}
+function renderSlide() {
+  const s = story.slides[story.i];
+  const el = $('#slide');
+  el.className = 'slide th-' + s.theme;
+  el.style.background = s.bg || '';
+  el.innerHTML = `<div class="slide-inner">${s.html}</div>`;
+  el.scrollTop = 0;
+  $$('#progress .seg').forEach((seg, i) => { seg.className = 'seg' + (i < story.i ? ' done' : i === story.i ? ' cur' : ''); });
+  animateCounts(el);
+}
+function go(d) {
+  const n = story.i + d;
+  if (n < 0) return;
+  if (n >= story.slides.length) return;
+  story.i = n;
+  renderSlide();
+}
+function animateCounts(root) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count, dec = +el.dataset.dec || 0;
+    const out = v => v.toLocaleString(LOC, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (reduce) { el.textContent = out(target); return; }
+    const host = el.closest('.rise');
+    const delay = host ? (parseFloat(getComputedStyle(host).animationDelay) || 0) * 1000 : 0;
+    const t0 = performance.now() + delay, dur = 1400;
+    const step = now => {
+      if (!el.isConnected) return;
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      el.textContent = out(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+$('#slide').addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if (btn) {
+    const a = btn.dataset.act;
+    if (a === 'next') go(1);
+    else if (a === 'close') closeStory();
+    else if (a === 'restart') { story.i = 0; renderSlide(); }
+    else if (a === 'lb') { closeStory(); showView('lb'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (a === 'share') shareImage(story.p, btn);
+    return;
+  }
+  if (e.target.closest('button, a, input')) return;
+  const r = $('#storyFrame').getBoundingClientRect();
+  go(e.clientX - r.left < r.width * 0.3 ? -1 : 1);
+});
+$('#navPrev').addEventListener('click', () => go(-1));
+$('#navNext').addEventListener('click', () => go(1));
+$('#storyClose').addEventListener('click', closeStory);
+$('#story').addEventListener('click', e => { if (e.target.id === 'story') closeStory(); });
+document.addEventListener('keydown', e => {
+  if (!$('#story').classList.contains('open')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'Escape') closeStory();
+});
+
+/* ---------- Teilbares Bild ---------- */
+function loadImg(src) {
+  return new Promise(res => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    const t = setTimeout(() => res(null), 6000);
+    img.onload = () => { clearTimeout(t); res(img); };
+    img.onerror = () => { clearTimeout(t); res(null); };
+    img.src = src;
+  });
+}
+function drawGear(ctx, x, y, r, teeth, fill, edge, rot = 0) {
+  const pts = gearPoints(teeth, 48, 39);
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(r / 50, r / 50);
+  ctx.beginPath();
+  pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+  ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = edge; ctx.stroke();
+  ctx.fillStyle = '#8b8d88'; ctx.fillRect(-9, -9, 18, 18);
+  ctx.strokeStyle = '#2b2c29'; ctx.strokeRect(-9, -9, 18, 18);
+  ctx.restore();
+}
+function fitText(ctx, text, maxW, size, font, weight = '') {
+  let s = size;
+  do { ctx.font = `${weight} ${s}px ${font}`.trim(); s -= 2; } while (ctx.measureText(text).width > maxW && s > 10);
+}
+async function drawShare(p, withAvatar = true) {
+  await Promise.all([document.fonts.load('40px "Press Start 2P"'), document.fonts.load('40px "VT323"'), document.fonts.load('700 40px Inter')]).catch(() => {});
+  const W = 1080, H = 1920;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#3a2c10'); g.addColorStop(.35, '#16142a'); g.addColorStop(1, '#0b0b14');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.lineWidth = 3;
+  for (let x = 0; x < W; x += 72) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 72) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.globalAlpha = .25;
+  drawGear(ctx, 990, 150, 210, 16, '#d9a441', '#5c3f0f', .2);
+  drawGear(ctx, 760, 330, 110, 10, '#a87b4a', '#4a2f12', .5);
+  drawGear(ctx, 80, 1780, 230, 18, '#d9a441', '#5c3f0f', .1);
+  ctx.globalAlpha = 1;
+  // Rahmen
+  ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 12; ctx.strokeRect(30, 30, W - 60, H - 60);
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#ffd700'; ctx.font = '40px "Press Start 2P"';
+  ctx.fillText('CREATE: FREUNDESMP 4', W / 2, 170);
+  ctx.fillStyle = '#8b6914'; ctx.font = '92px "Press Start 2P"'; ctx.fillText('WRAPPED', W / 2 + 6, 296);
+  ctx.fillStyle = '#ffffff'; ctx.fillText('WRAPPED', W / 2, 290);
+  // Avatar
+  let y = 360;
+  const img = withAvatar ? await loadImg(headUrl(p, 256)) : null;
+  ctx.fillStyle = '#000'; ctx.fillRect(W / 2 - 138, y - 8, 276, 276);
+  if (img) { ctx.imageSmoothingEnabled = false; ctx.drawImage(img, W / 2 - 130, y, 260, 260); }
+  else { ctx.fillStyle = '#c69a72'; ctx.fillRect(W / 2 - 130, y, 260, 260); ctx.fillStyle = '#3b2a1a'; ctx.fillRect(W / 2 - 130, y, 260, 65); ctx.fillStyle = '#fff'; ctx.fillRect(W / 2 - 83, y + 117, 36, 36); ctx.fillRect(W / 2 + 47, y + 117, 36, 36); }
+  y += 350;
+  ctx.fillStyle = '#fff'; fitText(ctx, p.name, W - 160, 56, '"Press Start 2P"'); ctx.fillText(p.name, W / 2, y);
+  y += 80;
+  ctx.fillStyle = '#f3d38a'; fitText(ctx, `${p.persona.icon} ${p.persona.name}`, W - 160, 46, 'Inter', '700'); ctx.fillText(`${p.persona.icon} ${p.persona.name}`, W / 2, y);
+  // Kacheln
+  const blk = p.placedTop[0], itm = p.usedItemTop[0], mod = p.mods[0];
+  const tiles = [
+    ['SPIELZEIT', fmtD(p.hours) + ' h'], ['ZU FUSS', fmtD(p.walkedKm) + ' km'], ['ABGEBAUT', fmt(p.mined)], ['PLATZIERT', fmt(p.placed)],
+    ['MOB-KILLS', fmt(p.mobKills)], ['TODE', fmt(p.deaths)], ['TOP BLOCK', blk ? prettyId(blk.id) : '–'], ['TOP ITEM', itm ? prettyId(itm.id) : '–'],
+  ];
+  const tw = 450, th = 150, gx = 30, x0 = (W - tw * 2 - gx) / 2;
+  y += 60;
+  tiles.forEach(([l, v], i) => {
+    const tx = x0 + (i % 2) * (tw + gx), ty = y + Math.floor(i / 2) * (th + 24);
+    ctx.fillStyle = i % 3 === 0 ? '#5c4418' : '#3f413c';
+    ctx.fillRect(tx, ty, tw, th);
+    ctx.strokeStyle = i % 3 === 0 ? '#d9a441' : '#9a9c96'; ctx.lineWidth = 5; ctx.strokeRect(tx + 6, ty + 6, tw - 12, th - 12);
+    ctx.fillStyle = '#dcdcd2'; ctx.font = '700 24px Inter'; ctx.textAlign = 'left'; ctx.fillText(l, tx + 28, ty + 52);
+    ctx.fillStyle = '#fff'; fitText(ctx, v, tw - 56, 64, 'VT323'); ctx.fillText(v, tx + 28, ty + 118);
+    ctx.textAlign = 'center';
+  });
+  y += 4 * (th + 24) + 50;
+  if (mod) {
+    ctx.fillStyle = '#9fe08a';
+    const t = `Top Mod: ${modName(mod.ns)}`;
+    fitText(ctx, t, W - 160, 36, 'Inter', '700'); ctx.fillText(t, W / 2, y);
+  }
+  ctx.fillStyle = '#9a9aa8'; ctx.font = '22px "Press Start 2P"';
+  ctx.fillText('doktorcraft.github.io', W / 2, H - 90);
+  return cv;
+}
+async function shareImage(p, btn) {
+  const old = btn.textContent;
+  btn.textContent = '⚙️ Wird gerendert…';
+  try {
+    let cv = await drawShare(p, true);
+    let blob;
+    try { blob = await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('leer')), 'image/png')); }
+    catch (e) { cv = await drawShare(p, false); blob = await new Promise(res => cv.toBlob(res, 'image/png')); }
+    const fname = `FreundeSMP4-Wrapped-${p.name.replace(/[^\w-]/g, '')}.png`;
+    const file = new File([blob], fname, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ files: [file], title: 'Mein FreundeSMP 4 Wrapped' }); btn.textContent = old; return; } catch (e) {}
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    btn.textContent = '✅ Gespeichert!';
+    setTimeout(() => btn.textContent = old, 2200);
+  } catch (e) {
+    console.error(e);
+    btn.textContent = '❌ Ging nicht – nochmal?';
+  }
+}
+
+/* ---------- Start ---------- */
+async function init() {
+  try {
+    let raw = DEMO ? demoRaw() : await loadReal();
+    if (!raw || !raw.length) {
+      setStatus('Noch keine Statistiken gefunden.', `<div class="small">
+        Lade die Dateien aus dem Welt-Ordner ins Repo hoch, z.B.<br>
+        <code>world/stats/&lt;uuid&gt;.json</code> und <code>world/advancements/&lt;uuid&gt;.json</code><br><br>
+        <a class="mc-btn go" href="?demo" style="text-decoration:none;display:inline-block">Demo ansehen ▶</a></div>`);
+      $('#status svg')?.classList.remove('spin');
+      return;
+    }
+    S = build(raw);
+    setStatus('');
+    if (DEMO) $('#demoBanner').innerHTML = '<div class="demo-banner">🧪 DEMO-MODUS – alle Spieler und Zahlen sind erfunden.</div>';
+    $$('.view').forEach(v => v.hidden = false);
+    renderPicker();
+    renderLeaderboard();
+    if (params.get('tab') === 'leaderboard') showView('lb');
+    const want = params.get('player');
+    if (want) openStory(findPlayer(want));
+  } catch (e) {
+    console.error(e);
+    setStatus('Fehler beim Laden 😵', `<div class="small">${esc(e.message)}</div>`);
+    $('#status svg')?.classList.remove('spin');
+  }
+}
+init();
+</script>
+</body>
+</html>
