@@ -1,0 +1,1433 @@
+{
+  "comforts:sleeping_bag_light_blue": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "vintage:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_purple": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_pink": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_magenta": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/goat_armor": {
+    "criteria": {
+      "has_helm_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_red": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_white": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/hoglin_armor": {
+    "criteria": {
+      "has_boots_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_gray": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:rope_and_nail": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_cyan": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "dungeons_arise:wda_root": {
+    "criteria": {
+      "WDA": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_light_gray": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_black": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/soulspring_lamp": {
+    "criteria": {
+      "has_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "pizzadelight:root": {
+    "criteria": {
+      "tick": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "create_connected:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "friendsandfoes:misc/yellow_dye_from_buttercup": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/root": {
+    "criteria": {
+      "seeds": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "northstar:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:first_plush_box": {
+    "criteria": {
+      "first_plush_box_0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "create:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_gray": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:root": {
+    "criteria": {
+      "requirement": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_cyan": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_purple": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_green": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_light_blue": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "escalated:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_magenta": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_green": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "brewinandchewin:main/root": {
+    "criteria": {
+      "beer": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_black": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_lime": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_red": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_orange": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "mekanism:root": {
+    "criteria": {
+      "automatic": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_blue": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_white": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/thermolith": {
+    "criteria": {
+      "has_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "mowziesmobs:root": {
+    "criteria": {
+      "custom_test_name": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_light_gray": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_brown": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "lootr:root": {
+    "criteria": {
+      "always_true": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_pink": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_brown": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_lime": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_yellow": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/waterskin": {
+    "criteria": {
+      "has_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_blue": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "numismatics:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "create_dd:root": {
+    "criteria": {
+      "0": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cataclysm:root": {
+    "criteria": {
+      "custom_test_name": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:sleeping_bag_yellow": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:recipes/thermometer": {
+    "criteria": {
+      "has_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "comforts:hammock_orange": {
+    "criteria": {
+      "has_the_recipe": "2025-12-27 15:59:54 +0100"
+    },
+    "done": true
+  },
+  "biomesoplenty:biomesoplenty/root": {
+    "criteria": {
+      "grassland": "2025-12-27 15:59:55 +0100"
+    },
+    "done": true
+  },
+  "biomesoplenty:biomesoplenty/all_biomes": {
+    "criteria": {
+      "woodland": "2025-12-27 17:18:59 +0100",
+      "shrubland": "2025-12-27 17:18:47 +0100",
+      "rocky_shrubland": "2025-12-28 02:36:13 +0100",
+      "scrubland": "2025-12-27 17:19:31 +0100",
+      "highland": "2025-12-28 03:53:11 +0100",
+      "jade_cliffs": "2025-12-27 16:38:31 +0100",
+      "clover_patch": "2025-12-27 16:01:08 +0100",
+      "mystic_grove": "2026-03-06 17:21:15 +0100",
+      "cold_desert": "2025-12-28 19:31:31 +0100",
+      "old_growth_woodland": "2025-12-28 02:36:38 +0100",
+      "maple_woods": "2025-12-28 12:58:51 +0100",
+      "orchard": "2025-12-27 17:28:24 +0100",
+      "field": "2025-12-28 12:44:21 +0100",
+      "lavender_forest": "2025-12-28 03:52:40 +0100",
+      "moor": "2025-12-29 15:59:09 +0100",
+      "mediterranean_forest": "2025-12-28 04:03:49 +0100",
+      "coniferous_forest": "2025-12-27 17:33:56 +0100",
+      "forested_field": "2025-12-28 12:44:30 +0100",
+      "dryland": "2026-01-01 19:38:28 +0100",
+      "wasteland": "2025-12-28 17:02:38 +0100",
+      "lush_desert": "2026-03-06 17:36:18 +0100",
+      "redwood_forest": "2025-12-28 19:52:31 +0100",
+      "wasteland_steppe": "2026-01-01 18:38:50 +0100",
+      "seasonal_orchard": "2025-12-28 12:42:39 +0100",
+      "dune_beach": "2025-12-28 04:02:34 +0100",
+      "seasonal_forest": "2025-12-27 18:44:26 +0100",
+      "lavender_field": "2025-12-28 19:52:34 +0100",
+      "fir_clearing": "2025-12-27 17:33:49 +0100",
+      "pumpkin_patch": "2025-12-29 19:21:38 +0100",
+      "grassland": "2025-12-27 15:59:55 +0100",
+      "snowy_fir_clearing": "2025-12-28 13:00:11 +0100",
+      "glowing_grotto": "2026-03-06 17:35:34 +0100",
+      "rainforest": "2026-01-01 19:48:39 +0100",
+      "crag": "2025-12-27 17:26:08 +0100",
+      "ominous_woods": "2025-12-29 19:20:05 +0100"
+    },
+    "done": false
+  },
+  "immersive_weathering:immersive_weathering/dirts": {
+    "criteria": {
+      "sandy_dirt": "2025-12-31 00:03:13 +0100",
+      "dirt": "2025-12-27 16:17:05 +0100"
+    },
+    "done": false
+  },
+  "cold_sweat:extreme_temps": {
+    "criteria": {
+      "requirement": "2025-12-27 16:19:32 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/adventuring_time": {
+    "criteria": {
+      "minecraft:old_growth_pine_taiga": "2025-12-28 22:12:06 +0100",
+      "minecraft:taiga": "2025-12-27 17:33:02 +0100",
+      "minecraft:deep_ocean": "2025-12-29 04:07:04 +0100",
+      "minecraft:eroded_badlands": "2026-01-01 18:39:22 +0100",
+      "minecraft:cherry_grove": "2025-12-28 02:41:05 +0100",
+      "minecraft:birch_forest": "2025-12-27 16:26:38 +0100",
+      "minecraft:badlands": "2025-12-28 17:02:39 +0100",
+      "minecraft:beach": "2025-12-27 16:20:35 +0100",
+      "minecraft:stony_peaks": "2025-12-27 16:31:48 +0100",
+      "minecraft:dark_forest": "2025-12-27 19:03:31 +0100",
+      "minecraft:river": "2025-12-27 16:25:58 +0100",
+      "minecraft:lukewarm_ocean": "2025-12-28 04:10:47 +0100",
+      "minecraft:stony_shore": "2025-12-27 17:33:59 +0100",
+      "minecraft:snowy_plains": "2025-12-28 21:16:50 +0100",
+      "minecraft:jagged_peaks": "2025-12-27 17:27:20 +0100",
+      "minecraft:cold_ocean": "2025-12-28 03:46:05 +0100",
+      "minecraft:forest": "2025-12-27 17:28:44 +0100",
+      "minecraft:lush_caves": "2026-03-06 17:35:28 +0100",
+      "minecraft:deep_cold_ocean": "2025-12-28 19:27:19 +0100",
+      "minecraft:frozen_ocean": "2025-12-28 21:14:11 +0100",
+      "minecraft:desert": "2026-01-01 18:41:52 +0100",
+      "minecraft:jungle": "2025-12-27 16:29:52 +0100",
+      "minecraft:ocean": "2025-12-27 19:01:52 +0100",
+      "minecraft:old_growth_spruce_taiga": "2025-12-28 12:57:10 +0100",
+      "minecraft:snowy_beach": "2025-12-29 01:14:31 +0100",
+      "minecraft:warm_ocean": "2026-01-01 18:41:54 +0100",
+      "minecraft:old_growth_birch_forest": "2025-12-27 17:28:52 +0100",
+      "minecraft:deep_dark": "2026-01-01 19:22:17 +0100",
+      "minecraft:meadow": "2025-12-27 17:28:32 +0100",
+      "minecraft:savanna": "2025-12-28 04:10:05 +0100",
+      "minecraft:plains": "2025-12-27 17:28:36 +0100"
+    },
+    "done": false
+  },
+  "spelunkery:recipes/stick": {
+    "criteria": {
+      "has_item": "2025-12-27 16:22:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/root": {
+    "criteria": {
+      "crafting_table": "2025-12-27 16:22:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/mine_stone": {
+    "criteria": {
+      "get_stone": "2025-12-27 16:23:38 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/upgrade_tools": {
+    "criteria": {
+      "stone_pickaxe": "2025-12-27 16:24:07 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_peashooter_plush": {
+    "criteria": {
+      "get_peashooter_plush_0": "2025-12-27 16:25:22 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:first_common_plush": {
+    "criteria": {
+      "first_common_plush_0": "2025-12-27 16:25:22 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/get_fd_seed": {
+    "criteria": {
+      "rice": "2025-12-27 16:25:52 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/root": {
+    "criteria": {
+      "killed_something": "2025-12-27 16:26:58 +0100"
+    },
+    "done": true
+  },
+  "minecraft:husbandry/balanced_diet": {
+    "criteria": {
+      "honey_bottle": "2025-12-30 22:06:02 +0100",
+      "beef": "2025-12-27 19:14:21 +0100",
+      "baked_potato": "2025-12-28 12:45:20 +0100",
+      "apple": "2025-12-28 22:44:05 +0100",
+      "pumpkin_pie": "2025-12-28 16:33:01 +0100",
+      "bread": "2025-12-27 17:52:31 +0100",
+      "rotten_flesh": "2025-12-27 18:58:13 +0100",
+      "cookie": "2025-12-28 16:34:52 +0100",
+      "melon_slice": "2025-12-27 16:29:55 +0100",
+      "cooked_chicken": "2025-12-27 17:31:37 +0100",
+      "carrot": "2025-12-27 23:27:12 +0100"
+    },
+    "done": false
+  },
+  "minecraft:husbandry/root": {
+    "criteria": {
+      "consumed_item": "2025-12-27 16:29:55 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/raw_iron": {
+    "criteria": {
+      "has_item": "2025-12-27 16:32:31 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/coal": {
+    "criteria": {
+      "has_item": "2025-12-27 16:33:17 +0100"
+    },
+    "done": true
+  },
+  "lootr:1chest": {
+    "criteria": {
+      "opened_chest": "2025-12-27 17:16:46 +0100"
+    },
+    "done": true
+  },
+  "lootr:social": {
+    "criteria": {
+      "opened_barrel": "2025-12-27 23:32:24 +0100",
+      "opened_chest": "2025-12-27 17:16:46 +0100"
+    },
+    "done": false
+  },
+  "immersive_aircraft:misc/aircraftery": {
+    "criteria": {
+      "has_item": "2025-12-27 17:16:49 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/smelt_iron": {
+    "criteria": {
+      "iron": "2025-12-27 17:16:49 +0100"
+    },
+    "done": true
+  },
+  "man_of_many_planes:misc/expanded_aircraftery": {
+    "criteria": {
+      "has_item": "2025-12-27 17:16:49 +0100"
+    },
+    "done": true
+  },
+  "pointblank:recipes/misc/printer": {
+    "criteria": {
+      "has_iron": "2025-12-27 17:16:49 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/emerald": {
+    "criteria": {
+      "has_item": "2025-12-27 17:16:52 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/diamond": {
+    "criteria": {
+      "has_item": "2025-12-27 17:16:54 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/mine_diamond": {
+    "criteria": {
+      "diamond": "2025-12-27 17:16:54 +0100"
+    },
+    "done": true
+  },
+  "immersive_paintings:misc/painting": {
+    "criteria": {
+      "has_item": "2025-12-27 17:17:10 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/craft_knife": {
+    "criteria": {
+      "golden_knife": "2025-12-27 17:27:56 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/obtain_armor": {
+    "criteria": {
+      "iron_boots": "2025-12-27 17:46:52 +0100"
+    },
+    "done": true
+  },
+  "alexsmobs:alexsmobs/seagull_steal": {
+    "criteria": {
+      "ex": "2025-12-27 17:51:42 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/kill_all_mobs": {
+    "criteria": {
+      "minecraft:pillager": "2025-12-28 04:05:49 +0100",
+      "minecraft:skeleton": "2025-12-28 02:11:48 +0100",
+      "minecraft:vindicator": "2025-12-28 04:23:29 +0100",
+      "minecraft:spider": "2025-12-28 02:13:04 +0100",
+      "minecraft:creeper": "2025-12-27 17:59:11 +0100",
+      "minecraft:evoker": "2025-12-28 22:01:45 +0100",
+      "minecraft:slime": "2025-12-31 02:43:47 +0100",
+      "minecraft:piglin": "2025-12-28 03:53:37 +0100",
+      "minecraft:enderman": "2025-12-28 02:15:53 +0100",
+      "minecraft:zombie": "2025-12-27 17:59:32 +0100",
+      "minecraft:zombie_villager": "2025-12-28 03:54:05 +0100"
+    },
+    "done": false
+  },
+  "minecraft:adventure/kill_a_mob": {
+    "criteria": {
+      "minecraft:creeper": "2025-12-27 17:59:11 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/gunpowder": {
+    "criteria": {
+      "has_item": "2025-12-27 17:59:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/iron_tools": {
+    "criteria": {
+      "iron_pickaxe": "2025-12-27 18:46:13 +0100"
+    },
+    "done": true
+  },
+  "some_assembly_required:obtain_sandwich": {
+    "criteria": {
+      "obtain_sandwich": "2025-12-27 23:24:43 +0100"
+    },
+    "done": true
+  },
+  "exposure:adventure/moment_in_time": {
+    "criteria": {
+      "get_photograph": "2025-12-27 23:26:56 +0100"
+    },
+    "done": true
+  },
+  "lootr:1barrel": {
+    "criteria": {
+      "opened_barrel": "2025-12-27 23:32:24 +0100"
+    },
+    "done": true
+  },
+  "alexscaves:alexscaves/root": {
+    "criteria": {
+      "underground_cabin": "2025-12-27 23:32:25 +0100"
+    },
+    "done": true
+  },
+  "alexscaves:alexscaves/cave_tablet": {
+    "criteria": {
+      "cave_tablet": "2025-12-27 23:32:27 +0100"
+    },
+    "done": true
+  },
+  "alexscaves:alexscaves/cave_book": {
+    "criteria": {
+      "cave_book": "2025-12-27 23:32:33 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/flint": {
+    "criteria": {
+      "has_item": "2025-12-28 01:27:01 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_pikmin_plush": {
+    "criteria": {
+      "get_pikmin_plush_0": "2025-12-28 01:30:11 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/raw_copper": {
+    "criteria": {
+      "has_item": "2025-12-28 02:02:55 +0100"
+    },
+    "done": true
+  },
+  "mekanism:materials": {
+    "criteria": {
+      "material": "2025-12-28 02:10:01 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/copper_ingot": {
+    "criteria": {
+      "has_item": "2025-12-28 02:10:05 +0100"
+    },
+    "done": true
+  },
+  "create:copper": {
+    "criteria": {
+      "0": "2025-12-28 02:10:05 +0100"
+    },
+    "done": true
+  },
+  "immersive_melodies:misc/instruments": {
+    "criteria": {
+      "has_item": "2025-12-28 02:10:05 +0100"
+    },
+    "done": true
+  },
+  "ae2:main/root": {
+    "criteria": {
+      "copper": "2025-12-28 02:10:05 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:spelunkery/every_fungus": {
+    "criteria": {
+      "button_mushroom": "2025-12-28 14:45:36 +0100",
+      "crimini": "2025-12-28 14:45:36 +0100",
+      "inkcap_mushroom": "2025-12-28 02:21:16 +0100",
+      "portabella": "2025-12-28 14:45:36 +0100"
+    },
+    "done": false
+  },
+  "spelunkery:recipes/inkcap_mushroom": {
+    "criteria": {
+      "has_item": "2025-12-28 02:21:16 +0100"
+    },
+    "done": true
+  },
+  "lootr:10loot": {
+    "criteria": {
+      "loot_stat": "2025-12-28 02:51:50 +0100"
+    },
+    "done": true
+  },
+  "create:andesite_alloy": {
+    "criteria": {
+      "0": "2025-12-28 03:08:45 +0100"
+    },
+    "done": true
+  },
+  "create:andesite_casing": {
+    "criteria": {
+      "0": "2025-12-28 03:14:02 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_happycane_plush": {
+    "criteria": {
+      "get_happycane_plush_0": "2025-12-28 03:16:59 +0100"
+    },
+    "done": true
+  },
+  "dungeons_arise:find_mushroom_house": {
+    "criteria": {
+      "location0": "2025-12-28 03:53:26 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/sleep_in_bed": {
+    "criteria": {
+      "slept_in_bed": "2025-12-28 03:55:04 +0100"
+    },
+    "done": true
+  },
+  "immersive_paintings:misc/graffiti": {
+    "criteria": {
+      "has_item": "2025-12-28 03:58:26 +0100"
+    },
+    "done": true
+  },
+  "dungeons_arise:find_illager_corsair_or_illager_galley": {
+    "criteria": {
+      "location0": "2025-12-28 04:13:03 +0100"
+    },
+    "done": true
+  },
+  "lootr:25loot": {
+    "criteria": {
+      "loot_stat": "2025-12-28 04:26:09 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/quartz": {
+    "criteria": {
+      "has_item": "2025-12-28 04:29:24 +0100"
+    },
+    "done": true
+  },
+  "supplementaries:adventure/globe": {
+    "criteria": {
+      "unlock": "2025-12-28 04:36:54 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/minecart": {
+    "criteria": {
+      "has_item": "2025-12-28 04:38:33 +0100"
+    },
+    "done": true
+  },
+  "create:millstone": {
+    "criteria": {
+      "0": "2025-12-28 04:52:08 +0100"
+    },
+    "done": true
+  },
+  "minecraft:husbandry/plant_seed": {
+    "criteria": {
+      "wheat": "2025-12-28 05:02:58 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/plant_all_crops": {
+    "criteria": {
+      "tomato": "2025-12-31 02:16:15 +0100",
+      "wheat": "2025-12-28 05:02:58 +0100"
+    },
+    "done": false
+  },
+  "quark:crawl_in_hollow_log": {
+    "criteria": {
+      "crawl_in_hollow_log": "2025-12-28 05:07:58 +0100"
+    },
+    "done": true
+  },
+  "create:hand_crank_000": {
+    "criteria": {
+      "0": "2025-12-28 05:08:42 +0100"
+    },
+    "done": true
+  },
+  "alexsmobs:alexsmobs/grizzly_bear": {
+    "criteria": {
+      "killed_by": "2025-12-28 05:13:54 +0100"
+    },
+    "done": true
+  },
+  "create:super_glue": {
+    "criteria": {
+      "0": "2025-12-28 05:19:54 +0100"
+    },
+    "done": true
+  },
+  "create:contraption_actors": {
+    "criteria": {
+      "0": "2025-12-28 05:20:05 +0100"
+    },
+    "done": true
+  },
+  "create:wrench_goggles": {
+    "criteria": {
+      "0": "2025-12-28 05:25:21 +0100",
+      "1": "2025-12-29 15:27:32 +0100"
+    },
+    "done": true
+  },
+  "friendsandfoes:adventure/kill_illusioner": {
+    "criteria": {
+      "killed_illusioner": "2025-12-28 12:48:25 +0100"
+    },
+    "done": true
+  },
+  "friendsandfoes:adventure/the_magicians": {
+    "criteria": {
+      "killed_evoker": "2025-12-28 22:01:45 +0100",
+      "killed_illusioner": "2025-12-28 12:48:25 +0100"
+    },
+    "done": false
+  },
+  "minecraft:nether/brew_potion": {
+    "criteria": {
+      "potion": "2025-12-28 12:49:02 +0100"
+    },
+    "done": true
+  },
+  "create:copper_casing": {
+    "criteria": {
+      "0": "2025-12-28 13:48:51 +0100"
+    },
+    "done": true
+  },
+  "create_enchantment_industry:recipes/printer": {
+    "criteria": {
+      "has_item": "2025-12-28 13:48:55 +0100"
+    },
+    "done": true
+  },
+  "create_enchantment_industry:recipes/disenchanter": {
+    "criteria": {
+      "has_item": "2025-12-28 13:48:55 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/lava_bucket": {
+    "criteria": {
+      "lava_bucket": "2025-12-28 13:53:01 +0100"
+    },
+    "done": true
+  },
+  "create:shifting_gears": {
+    "criteria": {
+      "0": "2025-12-28 14:00:24 +0100"
+    },
+    "done": true
+  },
+  "create:mechanical_pump_0": {
+    "criteria": {
+      "0": "2025-12-28 14:00:40 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:survival_tactics": {
+    "criteria": {
+      "freezing_on_fire": "2025-12-28 14:01:17 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/glow_ink_sac": {
+    "criteria": {
+      "has_item": "2025-12-28 14:02:04 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/shoot_arrow": {
+    "criteria": {
+      "shot_arrow": "2025-12-28 14:03:21 +0100"
+    },
+    "done": true
+  },
+  "mowziesmobs:kill_naga": {
+    "criteria": {
+      "naga": "2025-12-28 14:03:29 +0100"
+    },
+    "done": true
+  },
+  "create:hose_pulley": {
+    "criteria": {
+      "0": "2025-12-28 14:08:12 +0100"
+    },
+    "done": true
+  },
+  "create:spout": {
+    "criteria": {
+      "0": "2025-12-28 14:10:19 +0100"
+    },
+    "done": true
+  },
+  "create:mechanical_press": {
+    "criteria": {
+      "0": "2025-12-28 14:11:19 +0100"
+    },
+    "done": true
+  },
+  "minecraft:nether/obtain_blaze_rod": {
+    "criteria": {
+      "blaze_rod": "2025-12-28 14:14:15 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/portabella": {
+    "criteria": {
+      "has_item": "2025-12-28 14:45:36 +0100"
+    },
+    "done": true
+  },
+  "create:burner": {
+    "criteria": {
+      "0": "2025-12-28 15:08:54 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/raw_iron_nugget": {
+    "criteria": {
+      "has_item": "2025-12-28 15:24:28 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/eat_comfort_food": {
+    "criteria": {
+      "comfort": "2025-12-28 15:41:47 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:huddle_close": {
+    "criteria": {
+      "requirement": "2025-12-28 15:43:59 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/charcoal": {
+    "criteria": {
+      "has_item": "2025-12-28 17:07:08 +0100"
+    },
+    "done": true
+  },
+  "immersive_weathering:immersive_weathering/moss_off_2": {
+    "criteria": {
+      "wax_off": "2025-12-28 17:15:41 +0100"
+    },
+    "done": true
+  },
+  "create:water_wheel": {
+    "criteria": {
+      "0": "2025-12-28 17:36:29 +0100"
+    },
+    "done": true
+  },
+  "create:encased_fan": {
+    "criteria": {
+      "0": "2025-12-28 20:26:17 +0100"
+    },
+    "done": true
+  },
+  "create:fan_processing": {
+    "criteria": {
+      "0": "2025-12-28 20:28:32 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/amethyst": {
+    "criteria": {
+      "has_item": "2025-12-28 21:58:48 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/totem_of_undying": {
+    "criteria": {
+      "used_totem": "2025-12-28 22:07:14 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/place_cooking_pot": {
+    "criteria": {
+      "cooking_pot": "2025-12-28 22:31:05 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/use_cutting_board": {
+    "criteria": {
+      "cutting_board": "2025-12-28 22:44:21 +0100"
+    },
+    "done": true
+  },
+  "some_assembly_required:obtain_bread_slice": {
+    "criteria": {
+      "obtain_bread_slice": "2025-12-28 22:44:21 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_allay_plush": {
+    "criteria": {
+      "get_allay_plush_0": "2025-12-28 23:20:17 +0100"
+    },
+    "done": true
+  },
+  "create:mechanical_mixer": {
+    "criteria": {
+      "0": "2025-12-28 23:57:53 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/raw_gold_nugget": {
+    "criteria": {
+      "has_item": "2025-12-29 01:27:09 +0100"
+    },
+    "done": true
+  },
+  "endrem:main/old_eye": {
+    "criteria": {
+      "old_eye": "2025-12-29 04:10:09 +0100"
+    },
+    "done": true
+  },
+  "endrem:main/root": {
+    "criteria": {
+      "old_eye": "2025-12-29 04:10:09 +0100"
+    },
+    "done": true
+  },
+  "lootr:50loot": {
+    "criteria": {
+      "loot_stat": "2025-12-29 04:10:24 +0100"
+    },
+    "done": true
+  },
+  "dungeons_arise:find_undead_pirate_ship": {
+    "criteria": {
+      "location0": "2025-12-29 04:16:41 +0100"
+    },
+    "done": true
+  },
+  "create:windmill": {
+    "criteria": {
+      "0": "2025-12-29 15:23:26 +0100"
+    },
+    "done": true
+  },
+  "create:stressometer": {
+    "criteria": {
+      "0": "2025-12-29 15:33:51 +0100"
+    },
+    "done": true
+  },
+  "create:chute": {
+    "criteria": {
+      "0": "2025-12-29 15:45:39 +0100"
+    },
+    "done": true
+  },
+  "create:belt": {
+    "criteria": {
+      "0": "2025-12-29 15:52:16 +0100"
+    },
+    "done": true
+  },
+  "friendsandfoes:husbandry/beehive": {
+    "criteria": {
+      "spruce_beehive": "2025-12-29 16:14:04 +0100"
+    },
+    "done": false
+  },
+  "create:honey_drain": {
+    "criteria": {
+      "0": "2025-12-29 17:11:53 +0100"
+    },
+    "done": true
+  },
+  "create:stressometer_maxed": {
+    "criteria": {
+      "0": "2025-12-29 17:26:17 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/place_campfire": {
+    "criteria": {
+      "campfire": "2025-12-29 19:05:10 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_odd_tree": {
+    "criteria": {
+      "get_odd_tree_0": "2025-12-29 19:29:31 +0100"
+    },
+    "done": true
+  },
+  "farmersdelight:main/eat_nourishing_food": {
+    "criteria": {
+      "nourishment": "2025-12-30 22:01:34 +0100"
+    },
+    "done": true
+  },
+  "create:compacting": {
+    "criteria": {
+      "0": "2025-12-30 22:13:51 +0100"
+    },
+    "done": true
+  },
+  "alexsmobs:alexsmobs/orcas_might": {
+    "criteria": {
+      "all_effects": "2025-12-31 02:35:00 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_sensei_seaweed_plush": {
+    "criteria": {
+      "get_sensei_seaweed_plush_0": "2026-01-01 04:18:38 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:first_uncommon_plush": {
+    "criteria": {
+      "first_uncommon_plush_0": "2026-01-01 04:18:38 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_pufferfish_plush": {
+    "criteria": {
+      "get_pufferfish_plush_0": "2026-01-01 04:18:39 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/voluntary_exile": {
+    "criteria": {
+      "voluntary_exile": "2026-01-01 18:00:00 +0100"
+    },
+    "done": true
+  },
+  "cataclysm:find_acropolis": {
+    "criteria": {
+      "acropolis": "2026-01-01 18:43:15 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/avoid_vibration": {
+    "criteria": {
+      "avoid_vibration": "2026-01-01 19:22:31 +0100"
+    },
+    "done": true
+  },
+  "alexsmobs:alexsmobs/emu": {
+    "criteria": {
+      "killed_by": "2026-01-01 19:36:09 +0100"
+    },
+    "done": true
+  },
+  "some_assembly_required:obtain_toasted_bread_slice": {
+    "criteria": {
+      "obtain_toasted_bread_slice": "2026-01-01 20:48:31 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_sheep_plush": {
+    "criteria": {
+      "get_sheep_plush_0": "2026-01-01 23:03:46 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_sudowoodo_plush": {
+    "criteria": {
+      "get_sudowoodo_plush_0": "2026-01-01 23:04:28 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:first_rare_plush": {
+    "criteria": {
+      "first_rare_plush_0": "2026-01-01 23:04:28 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/raw_gold": {
+    "criteria": {
+      "has_item": "2026-01-01 23:25:08 +0100"
+    },
+    "done": true
+  },
+  "create:hose_pulley_lava": {
+    "criteria": {
+      "0": "2026-01-02 14:12:05 +0100"
+    },
+    "done": true
+  },
+  "minecraft:adventure/kill_mob_near_sculk_catalyst": {
+    "criteria": {
+      "kill_mob_near_sculk_catalyst": "2026-01-02 14:41:55 +0100"
+    },
+    "done": true
+  },
+  "alexsmobs:alexsmobs/skreecher": {
+    "criteria": {
+      "killed": "2026-01-02 14:41:55 +0100"
+    },
+    "done": true
+  },
+  "create:funnel": {
+    "criteria": {
+      "0": "2026-01-02 14:56:37 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_henry_stickmin_plush": {
+    "criteria": {
+      "get_henry_stickmin_plush_0": "2026-01-02 19:43:40 +0100"
+    },
+    "done": true
+  },
+  "a_man_with_plushies:get_squid_plush": {
+    "criteria": {
+      "get_squid_plush_0": "2026-01-02 19:43:45 +0100"
+    },
+    "done": true
+  },
+  "petrolsparts:root": {
+    "criteria": {
+      "automatic": "2026-02-08 16:01:25 +0100"
+    },
+    "done": true
+  },
+  "friendsandfoes:adventure/activate_zombie_horse_trap": {
+    "criteria": {
+      "friendsandfoes:activate_zombie_horse_trap": "2026-02-16 18:46:22 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/rough_diamond_shard": {
+    "criteria": {
+      "has_item": "2026-02-16 19:02:49 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/rough_lazurite_shard": {
+    "criteria": {
+      "has_item": "2026-02-16 19:02:50 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/cinnabar_block": {
+    "criteria": {
+      "has_item": "2026-02-16 19:03:07 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/rough_diamond": {
+    "criteria": {
+      "has_item": "2026-02-16 19:18:26 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:spelunkery/rough_gem": {
+    "criteria": {
+      "item": "2026-02-16 19:18:26 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:spelunkery/rough_diamond": {
+    "criteria": {
+      "item": "2026-02-16 19:18:26 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/obsidian": {
+    "criteria": {
+      "has_item": "2026-02-16 19:23:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/form_obsidian": {
+    "criteria": {
+      "obsidian": "2026-02-16 19:23:13 +0100"
+    },
+    "done": true
+  },
+  "minecraft:nether/obtain_crying_obsidian": {
+    "criteria": {
+      "crying_obsidian": "2026-02-16 19:23:40 +0100"
+    },
+    "done": true
+  },
+  "minecraft:nether/root": {
+    "criteria": {
+      "entered_nether": "2026-02-16 19:27:27 +0100"
+    },
+    "done": true
+  },
+  "minecraft:story/enter_the_nether": {
+    "criteria": {
+      "entered_nether": "2026-02-16 19:27:27 +0100"
+    },
+    "done": true
+  },
+  "minecraft:nether/explore_nether": {
+    "criteria": {
+      "minecraft:nether_wastes": "2026-02-16 19:27:29 +0100"
+    },
+    "done": false
+  },
+  "minecraft:nether/find_fortress": {
+    "criteria": {
+      "in_better_fortress": "2026-02-16 19:27:29 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/iron_ores": {
+    "criteria": {
+      "has_item": "2026-02-16 19:30:42 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:spelunkery/every_ore": {
+    "criteria": {
+      "iron_ore": "2026-02-16 19:30:42 +0100"
+    },
+    "done": false
+  },
+  "spelunkery:spelunkery/grindstone": {
+    "criteria": {
+      "item": "2026-02-16 19:31:09 +0100"
+    },
+    "done": true
+  },
+  "cold_sweat:get_soul_lamp": {
+    "criteria": {
+      "requirement": "2026-02-16 19:34:20 +0100"
+    },
+    "done": true
+  },
+  "createmetallurgy:foundry_basin": {
+    "criteria": {
+      "have_lid": "2026-02-16 19:38:27 +0100"
+    },
+    "done": true
+  },
+  "create:cross_streams": {
+    "criteria": {
+      "0": "2026-02-16 19:57:45 +0100"
+    },
+    "done": true
+  },
+  "createmetallurgy:graphite": {
+    "criteria": {
+      "have_casting_basin": "2026-02-16 20:00:19 +0100"
+    },
+    "done": true
+  },
+  "createmetallurgy:graphite_molds": {
+    "criteria": {
+      "have_graphite_molds": "2026-02-16 20:00:25 +0100"
+    },
+    "done": true
+  },
+  "createmetallurgy:casting_blocks": {
+    "criteria": {
+      "have_casting_blocks": "2026-02-16 20:02:49 +0100"
+    },
+    "done": true
+  },
+  "createmetallurgy:tungsten_age": {
+    "criteria": {
+      "have_tungsten_ingot": "2026-02-16 20:03:34 +0100"
+    },
+    "done": true
+  },
+  "spelunkery:recipes/cinnabar": {
+    "criteria": {
+      "has_item": "2026-02-17 20:29:33 +0100"
+    },
+    "done": true
+  },
+  "DataVersion": 3465
+}
